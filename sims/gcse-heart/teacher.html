@@ -1066,8 +1066,10 @@ function buildLabels(){
   const d = document.createElement('div'); d.className = 'orient'; d.style.background = '#fde8e8'; d.style.borderColor = '#c24141'; d.style.color = '#7a1414';
   d.style.whiteSpace = 'normal'; d.style.maxWidth = '170px'; d.style.textAlign = 'center';
   valveMsg = new CSS2DObject(d); valveMsg.position.set(0.75, 1.15, 0.5); scene.add(valveMsg); valveMsg.visible = false;
+  const d2 = document.createElement('div'); d2.className = 'orient'; d2.style.fontSize = '13px';
+  hfMsg = new CSS2DObject(d2); hfMsg.position.set(0, 3.35, 0.6); scene.add(hfMsg); hfMsg.visible = false;
 }
-let valveMsg = null;
+let valveMsg = null, hfMsg = null;
 function updateValveMsg(ph){
   const S = STAGES[stageIdx]; const f = aorFault();
   let t = '';
@@ -1254,7 +1256,10 @@ function renderLab(S){
       <div class="lrow"><label>Replace it with:</label>${segBtns('vn',[['mech','Mechanical valve'],['bio','Biological valve']], valveNew)}</div>
       <div class="small" id="valveNote"></div>`;
   } else if(S.lab==='hf'){
-    h = `<div class="lrow">${segBtns('hf',[['1','Healthy heart'],['0.4','Heart failure'],['donor','After a transplant']], pumpK===1 && !renderLab._donor ? '1' : pumpK<1 ? '0.4' : 'donor')}</div><div class="small" id="hfNote"></div>`;
+    const hfCur = pumpK===1 && !renderLab._donor ? '1' : pumpK<1 ? '0.4' : 'donor';
+    h = `<div class="lrow">${segBtns('hf',[['1','Healthy heart'],['0.4','Heart failure'],['donor','After a transplant']], hfCur)}</div>
+      <div class="lrow"><span class="small">Blood pumped round the body</span><div class="meter"><div class="mbar"><div class="mfill" style="width:${pumpK<1?35:100}%;background:${pumpK<1?'#b8860b':'#0f6b2f'}"></div></div></div></div>
+      <div class="small" id="hfNote"></div>`;
   } else if(S.lab==='compare'){
     h = `<div class="lrow"><button class="btn primary" id="openCompare">⚖️ Compare treatments</button></div>`;
   }
@@ -1268,7 +1273,7 @@ function renderLab(S){
     const g = b.dataset.g, v = b.dataset.v;
     if(g==='vm'){ valveMode = v; valveNew = null; }
     if(g==='vn'){ valveNew = v; }
-    if(g==='hf'){ renderLab._donor = v==='donor'; pumpK = v==='0.4' ? 0.4 : 1; }
+    if(g==='hf'){ renderLab._donor = v==='donor'; pumpK = v==='0.4' ? 0.35 : 1; }
     setValveLook(); renderLab(S); syncStageH();
   });
   const vn = $('#valveNote');
@@ -1277,7 +1282,10 @@ function renderLab(S){
     : valveMode==='stiff' ? 'The valve only opens part of the way. Watch blood build up in the left ventricle.'
     : valveMode==='leak' ? 'The valve does not shut fully. Watch some blood flow back into the left ventricle.' : 'Pick a fault, then replace the valve.';
   const hn = $('#hfNote');
-  if(hn) hn.textContent = pumpK<1 ? 'The heart muscle contracts weakly, so blood moves round the body more slowly.' : renderLab._donor ? 'A donor heart pumps normally. The patient takes drugs for life to stop rejection.' : 'Compare a healthy heart with heart failure.';
+  if(hn) hn.textContent = (pumpK<1 ? 'The heart muscle contracts weakly, so blood moves round the body more slowly.' : renderLab._donor ? 'A donor heart pumps normally. The patient takes drugs for life to stop rejection.' : 'Compare a healthy heart with heart failure. Watch how hard the heart squeezes and how fast the blood moves.') + ' The bar is illustrative, not a measurement.';
+  if(hfMsg){ const t = S.lab==='hf' ? (pumpK<1 ? 'Heart failure: weak pumping, blood moves slowly' : renderLab._donor ? 'Donor heart: pumps normally' : '') : '';
+    hfMsg.visible = !!t; hfMsg.element.textContent = t;
+    Object.assign(hfMsg.element.style, renderLab._donor ? {background:'#e6f6ea', borderColor:'#3c9a5a', color:'#0f4d22'} : {background:'#fff3c4', borderColor:'#b8860b', color:'#5a4300'}); }
 }
 
 /* narration (Web Speech; replaced with recorded clips on the hub) */
@@ -1619,7 +1627,7 @@ function boot(){
   const st = qs.has('stage') ? (+qs.get('stage')) : 0;
   goStage(st, false); goCam(STAGES[st].cam, true);
   if(qs.has('valve')){ const v = qs.get('valve'); if(v==='mech'||v==='bio'){ valveMode='stiff'; valveNew=v; } else valveMode=v; setValveLook(); renderLab(STAGES[stageIdx]); }
-  if(qs.has('hf')){ pumpK = 0.4; renderLab(STAGES[stageIdx]); }
+  if(qs.has('hf')){ if(qs.get('hf')==='donor'){ renderLab._donor = true; } else pumpK = 0.35; renderLab(STAGES[stageIdx]); }
   if(qs.has('t')){ const T = +qs.get('t'); advance(T*bpm/60); if(labGroup.visible) for(let k=0;k<T*30;k++) updateLab(1/30); setPlaying(false); }
   if(qs.has('cam')){ goCam(qs.get('cam'), true); }
   if(qs.has('wall')) setWall(qs.get('wall'));
