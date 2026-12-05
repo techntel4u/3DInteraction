@@ -36,6 +36,10 @@
     <h2>General — across curriculum areas</h2>
     <div id="general"></div>
   </section>
+  <section id="schoolsSec" hidden>
+    <h2>For schools</h2>
+    <div class="grid" id="schools"></div>
+  </section>
   <section>
     <h2>Curriculum areas</h2>
     <div class="grid" id="areas"></div>
@@ -51,20 +55,23 @@
 </main>
 <footer>Curriculum areas and courses from <a href="https://www.wolvcoll.ac.uk/" target="_blank" rel="noopener">wolvcoll.ac.uk</a>. Narration by ElevenLabs. 3D by three.js.</footer>
 <script type="module">
-import {loadCatalog, esc, simCard, wireShare, shareButtons, abs, initStaff, statsHtml, isNew, miniCard, requestLink, seriesInArea, newRow} from './assets/hub.js?v=30';
+import {loadCatalog, esc, simCard, wireShare, shareButtons, abs, initStaff, statsHtml, isNew, miniCard, requestLink, seriesInArea, newRow} from './assets/hub.js?v=31';
 initStaff();
 const cat = await loadCatalog();
 { const row = newRow(cat);
   if (row) { document.getElementById('newRow').innerHTML = row; document.getElementById('newSec').hidden = false; }
   document.getElementById('reqBtn').href = requestLink(); }
-{ const used = new Set(cat.sims.flatMap(s => s.areas));
-  document.getElementById('stats').innerHTML = statsHtml(cat.sims, [[used.size + ' of ' + cat.areas.length, 'curriculum areas']]); }
+const college = cat.areas.filter(a => !a.schools), schools = cat.areas.filter(a => a.schools);
+{ const used = new Set(cat.sims.flatMap(s => s.areas).filter(id => college.some(a => a.id === id)));
+  document.getElementById('stats').innerHTML = statsHtml(cat.sims, [[used.size + ' of ' + college.length, 'curriculum areas']]); }
 const count = id => cat.sims.filter(s => s.areas.includes(id)).length;
-document.getElementById('areas').innerHTML = cat.areas.map(a => {
+const areaTile = a => {
   const n = count(a.id);
   return `<a class="area ${n?'has':''}" href="area.html?id=${a.id}"><span class="ic" aria-hidden="true">${a.icon}</span>
     <span><b>${esc(a.name)}</b><small>${n? n+' simulation'+(n>1?'s':'') : 'Coming soon'}${(()=>{ const k=seriesInArea(cat,a.id).length; return k? ' · '+k+' series' : ''; })()}</small></span></a>`;
-}).join('');
+};
+document.getElementById('areas').innerHTML = college.map(areaTile).join('');
+if (schools.length) { document.getElementById('schools').innerHTML = schools.map(areaTile).join(''); document.getElementById('schoolsSec').hidden = false; }
 const gen = cat.sims.filter(s => s.general);
 document.getElementById('general').innerHTML = gen.length ? gen.map(s => simCard(s,cat)).join('')
   : '<div class="empty">No cross-curricular simulations yet. Simulations that suit several areas (for example health and safety or digital skills) will appear here.</div>';

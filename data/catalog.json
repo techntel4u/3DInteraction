@@ -193,6 +193,13 @@
    "name": "Uniformed Public Services",
    "icon": "🚒",
    "collegeUrl": "https://www.wolvcoll.ac.uk/courses-main/uniformed-public-services/"
+  },
+  {
+   "id": "schools-gcse",
+   "name": "Schools: GCSE",
+   "icon": "🏫",
+   "collegeUrl": null,
+   "schools": true
   }
  ],
  "courses": [
@@ -405,6 +412,20 @@
    "name": "ESOL (English for Speakers of Other Languages)",
    "mode": "Part-time",
    "collegeUrl": "https://www.wolvcoll.ac.uk/courses/esol-2/"
+  },
+  {
+   "id": "gcse-combined-science-aqa",
+   "areaId": "schools-gcse",
+   "name": "GCSE Combined Science: Trilogy (AQA)",
+   "mode": "School",
+   "collegeUrl": null
+  },
+  {
+   "id": "gcse-biology-aqa",
+   "areaId": "schools-gcse",
+   "name": "GCSE Biology (AQA)",
+   "mode": "School",
+   "collegeUrl": null
   }
  ],
  "sims": [
@@ -823,6 +844,43 @@
    "instructions": "Open the link and practise the information part of your speaking exam (10–15 minutes). Use headphones and keep the sound on.\n1. Read the task and choose where you will write: on the screen or on paper.\n2. Listen to Jenny. She says each piece of information once.\n3. Ask Jenny to repeat, say it slowly or spell it. Use full questions, for example: Can you spell that, please?\n4. Write down all three pieces of information.\n5. Finish with all three exam checklist items ticked.\n6. Print or screenshot your results and check them with a partner. Then try a new set.",
    "transcript": "sims/esol-shoe-shop-listen/transcript.html",
    "worksheet": "sims/esol-shoe-shop-listen/worksheet.html"
+  },
+  {
+   "id": "gcse-heart",
+   "title": "The heart and coronary heart disease",
+   "summary": "Explore a beating 3D heart cut open down the middle. Follow blood through the double circulatory system, see why the left ventricle wall is thicker, and find the coronary arteries. Then narrow a coronary artery and watch the heart muscle lose its oxygen supply, fit a stent, compare arteries with and without statins, try a faulty valve and replace it, and weigh up the treatments.",
+   "level": "GCSE (Key Stage 4)",
+   "spec": "AQA GCSE Biology (8461) and Combined Science: Trilogy (8464), 4.2.2.2 The heart and blood vessels and 4.2.2.4 Coronary heart disease: a non-communicable disease",
+   "minutes": "30–40 min",
+   "tags": [
+    "Double circulatory system",
+    "Aorta and vena cava",
+    "Pulmonary artery and vein",
+    "Coronary arteries",
+    "Coronary heart disease",
+    "Stents",
+    "Statins",
+    "Faulty valves",
+    "Heart transplants"
+   ],
+   "areas": [
+    "schools-gcse"
+   ],
+   "courses": [
+    "gcse-combined-science-aqa",
+    "gcse-biology-aqa"
+   ],
+   "general": false,
+   "student": "sims/gcse-heart/student.html",
+   "teacher": "sims/gcse-heart/teacher.html",
+   "thumb": "sims/gcse-heart/thumb.jpg",
+   "narration": "Device voice",
+   "updated": "2026-12-05",
+   "added": "2026-12-05",
+   "classroomTitle": "The heart and coronary heart disease – 3D simulation (GCSE Biology)",
+   "instructions": "Open the link and work through the 3D heart (30–40 minutes). Use headphones and keep the sound on.\n1. Guided tour: follow all 17 stages.\n2. Stages 1–8: describe the route of blood through the heart and lungs, naming the aorta, vena cava, pulmonary artery and pulmonary vein.\n3. Stage 9: explain why the left ventricle wall is thicker than the right.\n4. Stage 11: move the slider and explain why the darker area of heart muscle is a problem.\n5. Stages 13–16: for each treatment, write one advantage and one disadvantage.\n6. Test yourself: answer the 9 questions.\nHand in your notes and your quiz score.",
+   "transcript": "sims/gcse-heart/transcript.html",
+   "worksheet": "sims/gcse-heart/worksheet.html"
   }
  ],
  "courseInstructions": "Open the link to see the 3D simulations on this page. Work through each one, starting with the Guided tour (use headphones and press Sound on), then try Build it, Spot the faults and Test yourself. Note your quiz score for each simulation.",

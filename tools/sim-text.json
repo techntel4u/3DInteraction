@@ -1853,5 +1853,340 @@
     ]
    }
   ]
+ },
+ "gcse-heart": {
+  "sections": [
+   {
+    "title": "Guided tour",
+    "items": [
+     {
+      "h": "The heart: a double pump",
+      "t": "The heart is an organ that pumps blood around the body in a double circulatory system. The right ventricle pumps blood to the lungs, where gas exchange takes place. The left ventricle pumps blood around the rest of the body. The heart is drawn as if you are facing the person, so its right side is on your left."
+     },
+     {
+      "h": "Blood returns to the heart",
+      "t": "Deoxygenated blood comes back from the body in the vena cava. You can see two branches: one from the upper body and one from the lower body. Both empty into the right atrium."
+     },
+     {
+      "h": "Right atrium to right ventricle",
+      "t": "The atria contract and squeeze blood down into the ventricles. On the right side, blood passes through a valve into the right ventricle."
+     },
+     {
+      "h": "Out to the lungs",
+      "t": "The ventricles contract. The valve between the right atrium and the right ventricle shuts, so blood cannot flow backwards. Blood is pushed out through the pulmonary artery to the lungs. It is an artery because it carries blood away from the heart, even though the blood is deoxygenated."
+     },
+     {
+      "h": "Gas exchange in the lungs",
+      "t": "In the lungs, the blood takes in oxygen and gives out carbon dioxide. This is gas exchange. The blood leaves the lungs oxygenated. The lungs are drawn as simple shapes here."
+     },
+     {
+      "h": "Back to the left atrium",
+      "t": "Oxygenated blood comes back to the heart in the pulmonary veins and enters the left atrium. They are veins because they carry blood towards the heart, even though the blood is oxygenated."
+     },
+     {
+      "h": "Left atrium to left ventricle",
+      "t": "When the atria contract, blood passes through a valve into the left ventricle. The valves only open one way, so blood keeps moving forwards through the heart."
+     },
+     {
+      "h": "Out to the body",
+      "t": "The ventricles contract. The left ventricle pumps oxygenated blood out through the aorta, the largest artery, to the rest of the body. A valve at the start of the aorta shuts afterwards, so blood cannot flow back into the ventricle."
+     },
+     {
+      "h": "Why the left side is thicker",
+      "t": "Compare the walls. The left ventricle has a much thicker muscle wall than the right ventricle, because it pumps blood at higher pressure all the way around the body. The right ventricle only pumps blood to the lungs, which are close by. The septum is a wall of muscle between the two sides, so oxygenated and deoxygenated blood do not mix."
+     },
+     {
+      "h": "The heart's own blood supply",
+      "t": "Heart muscle cells need oxygen for respiration, so the heart needs its own blood supply. The coronary arteries branch off the aorta and run over the surface of the heart. They carry oxygenated blood to the heart muscle."
+     },
+     {
+      "h": "Coronary heart disease",
+      "t": "Coronary heart disease is a non-communicable disease. Layers of fatty material build up inside the coronary arteries and narrow them. This reduces the flow of blood through the coronary arteries, so the heart muscle gets less oxygen. A partly blocked artery can cause chest pain called angina. If the artery becomes completely blocked, it can cause a heart attack. Use the slider to narrow the artery."
+     },
+     {
+      "h": "Inside a narrowed artery",
+      "t": "This is a close-up of a coronary artery, cut open. Fatty material has built up inside it. The space in the middle, where blood flows, is called the lumen. As the lumen gets narrower, less blood gets through, so less oxygen reaches the heart muscle further on. Use the slider to see the effect."
+     },
+     {
+      "h": "Treatment: a stent",
+      "t": "A stent is a short wire mesh tube. Stents are used to keep the coronary arteries open. A thin tube is passed into an artery, often in the wrist or groin, and guided to the heart. A balloon inside the stent is inflated. This opens the stent and squashes the fatty material against the artery wall. The balloon is taken out, and the stent stays in place so blood can flow."
+     },
+     {
+      "h": "Treatment: statins",
+      "t": "Statins are drugs that reduce the amount of cholesterol in the blood. This slows down the rate at which fatty material builds up inside the arteries. Watch both arteries as time passes. Statins slow the build-up, but they do not open up an artery that is already badly narrowed. They are usually taken for a long time, and some people get side effects."
+     },
+     {
+      "h": "Faulty heart valves",
+      "t": "In some people a heart valve becomes faulty. The valve may not open fully, or it may leak. Try both. When a valve does not open fully, less blood gets through. When it leaks, some blood flows backwards. Either way the heart has to work harder, and the person may feel tired or short of breath. A faulty valve can be replaced with a biological valve or a mechanical valve."
+     },
+     {
+      "h": "Heart failure: transplants and artificial hearts",
+      "t": "In heart failure, the heart cannot pump blood around the body properly. A donor heart, or a heart and lungs, can be transplanted. The patient must then take drugs for the rest of their life to stop their body rejecting the new organ. Artificial hearts are occasionally used to keep a patient alive while they wait for a transplant, or to let the heart rest as an aid to recovery."
+     },
+     {
+      "h": "Weigh up the treatments",
+      "t": "Doctors weigh up the benefits and risks of each treatment: drugs such as statins, mechanical devices such as stents, replacement valves and artificial hearts, and transplants. Open Compare treatments to evaluate them. Many of these treatments would not be needed if people lowered their risk with a healthier diet and lifestyle."
+     }
+    ]
+   },
+   {
+    "title": "The parts",
+    "items": [
+     {
+      "h": "Right atrium",
+      "t": "Receives deoxygenated blood from the body through the vena cava."
+     },
+     {
+      "h": "Right ventricle",
+      "t": "Pumps deoxygenated blood to the lungs. Its wall is thinner than the left ventricle wall."
+     },
+     {
+      "h": "Left atrium",
+      "t": "Receives oxygenated blood from the lungs through the pulmonary veins."
+     },
+     {
+      "h": "Left ventricle",
+      "t": "Pumps oxygenated blood around the rest of the body. It has the thickest wall."
+     },
+     {
+      "h": "Septum",
+      "t": "A wall of muscle between the left and right sides, so oxygenated and deoxygenated blood do not mix."
+     },
+     {
+      "h": "Valve (right atrium to right ventricle)",
+      "t": "Opens to let blood into the right ventricle, then shuts so blood cannot flow back."
+     },
+     {
+      "h": "Valve (left atrium to left ventricle)",
+      "t": "Opens to let blood into the left ventricle, then shuts so blood cannot flow back."
+     },
+     {
+      "h": "Valve (into the pulmonary artery)",
+      "t": "Opens when the right ventricle contracts, then shuts so blood cannot flow back into the ventricle."
+     },
+     {
+      "h": "Valve (into the aorta)",
+      "t": "Opens when the left ventricle contracts, then shuts so blood cannot flow back into the ventricle."
+     },
+     {
+      "h": "Vena cava (from the upper body)",
+      "t": "Vein. Brings deoxygenated blood from the head and arms back to the right atrium."
+     },
+     {
+      "h": "Vena cava (from the lower body)",
+      "t": "Vein. Brings deoxygenated blood from the lower body back to the right atrium."
+     },
+     {
+      "h": "Pulmonary artery",
+      "t": "Artery. Carries deoxygenated blood away from the heart to the lungs."
+     },
+     {
+      "h": "Pulmonary veins",
+      "t": "Veins. Bring oxygenated blood from the lungs back to the left atrium."
+     },
+     {
+      "h": "Aorta",
+      "t": "The largest artery. Carries oxygenated blood away from the left ventricle to the rest of the body."
+     },
+     {
+      "h": "Coronary arteries",
+      "t": "Branch off the aorta and carry oxygenated blood to the heart muscle itself."
+     },
+     {
+      "h": "Right lung",
+      "t": "Gas exchange: blood takes in oxygen and gives out carbon dioxide. (Simplified shape.)"
+     },
+     {
+      "h": "Left lung",
+      "t": "Gas exchange: blood takes in oxygen and gives out carbon dioxide. (Simplified shape.)"
+     },
+     {
+      "h": "Rest of the body",
+      "t": "Cells in muscles and organs take oxygen out of the blood for respiration."
+     },
+     {
+      "h": "Head and arms",
+      "t": "Cells in the upper body take oxygen out of the blood for respiration."
+     },
+     {
+      "h": "Arteries to the head and arms",
+      "t": "Branches of the aorta carrying oxygenated blood to the upper body."
+     },
+     {
+      "h": "Narrowed coronary artery",
+      "t": "Fatty material has built up inside this artery and narrowed it."
+     },
+     {
+      "h": "Heart muscle short of oxygen",
+      "t": "Less blood gets past the narrowing, so this muscle gets less oxygen."
+     },
+     {
+      "h": "Artery wall",
+      "t": "The wall of the coronary artery, cut open so you can see inside."
+     },
+     {
+      "h": "Fatty material",
+      "t": "Layers of fatty material built up inside the artery. They narrow the space the blood flows through."
+     },
+     {
+      "h": "Lumen",
+      "t": "The space in the middle of the artery where blood flows."
+     },
+     {
+      "h": "Stent",
+      "t": "A short wire mesh tube that holds the artery open."
+     },
+     {
+      "h": "Balloon",
+      "t": "Inflated inside the stent to open it and squash the fatty material against the artery wall. Then it is taken out."
+     }
+    ]
+   },
+   {
+    "title": "Compare treatments",
+    "items": [
+     {
+      "h": "Statins (Drug)",
+      "t": "Advantages: Reduce cholesterol in the blood, which slows down the rate at which fatty material builds up. Taken as tablets, so no operation is needed. Lower the risk of a heart attack or stroke. Disadvantages: Usually have to be taken for a long time. Some people get side effects, such as headaches. Slow the build-up of fatty material, but do not open up an artery that is already badly narrowed."
+     },
+     {
+      "h": "Stents (Mechanical device)",
+      "t": "Advantages: Keep the coronary artery open, so more blood reaches the heart muscle. Fitted with a local anaesthetic, without a major cut. Many people go home the same day or the next day. Can be used as an emergency treatment during a heart attack. Disadvantages: Blood clots can form in a stent, so the patient takes medicines to reduce clotting. There is a small risk of complications from the procedure. They do not cure coronary heart disease, so diet and lifestyle still matter."
+     },
+     {
+      "h": "Mechanical replacement valve (Mechanical device)",
+      "t": "Advantages: Lasts a long time and does not usually need replacing. Disadvantages: Increases the risk of blood clots, so the patient takes anticoagulant medicine for the rest of their life. Fitting it is major heart surgery, with risks such as bleeding and infection."
+     },
+     {
+      "h": "Biological replacement valve (Replacement valve made from human or animal tissue)",
+      "t": "Advantages: Does not increase the risk of blood clots, so most people do not need lifelong anticoagulant medicine. Disadvantages: Usually lasts 15 to 20 years, so it may need replacing. Fitting it is major heart surgery, with risks such as bleeding and infection."
+     },
+     {
+      "h": "Heart (or heart and lungs) transplant (Transplant)",
+      "t": "Advantages: Replaces a failing heart, and in many cases gives a longer life with a better quality of life. Disadvantages: The patient must take drugs to stop rejection for the rest of their life. There are not enough donor hearts, so patients may wait a long time. Major surgery, with risks such as bleeding and infection."
+     },
+     {
+      "h": "Artificial heart (Mechanical device)",
+      "t": "Advantages: Can keep a patient alive while they wait for a donor heart. Can let the patient’s own heart rest as an aid to recovery. Disadvantages: Only used occasionally, in specialist heart transplant centres. Major surgery, with risks such as bleeding and infection."
+     }
+    ]
+   },
+   {
+    "title": "Common mix-ups",
+    "items": [
+     {
+      "h": "Mix-up: The heart muscle gets its oxygen from the blood inside its chambers.",
+      "t": "Right idea: The heart has its own blood supply. The coronary arteries branch off the aorta and carry oxygenated blood to the heart muscle."
+     },
+     {
+      "h": "Mix-up: Arteries always carry oxygenated blood.",
+      "t": "Right idea: Arteries carry blood away from the heart. The pulmonary artery carries deoxygenated blood to the lungs. Veins carry blood towards the heart, so the pulmonary veins carry oxygenated blood."
+     },
+     {
+      "h": "Mix-up: You can catch coronary heart disease from someone else.",
+      "t": "Right idea: It is a non-communicable disease. It is not caused by a pathogen and cannot be passed from person to person."
+     },
+     {
+      "h": "Mix-up: Statins clear out blocked arteries.",
+      "t": "Right idea: Statins reduce blood cholesterol. This slows down the rate at which fatty material builds up. They do not open up an artery that is already badly narrowed. A stent can do that."
+     },
+     {
+      "h": "Mix-up: A stent cures coronary heart disease.",
+      "t": "Right idea: A stent keeps a narrowed coronary artery open. Coronary heart disease cannot be cured, but treatment can help manage it, and diet and lifestyle still matter."
+     },
+     {
+      "h": "Mix-up: Deoxygenated blood is blue.",
+      "t": "Right idea: It is dark red. Blue and red are only a colour code used on diagrams."
+     },
+     {
+      "h": "Mix-up: The left of the diagram is the left side of the heart.",
+      "t": "Right idea: Diagrams show the heart as if you are facing the person, so the heart's left side is on your right."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Which chamber of the heart pumps blood to the lungs?",
+    "o": [
+     "Left atrium",
+     "Left ventricle",
+     "Right atrium",
+     "Right ventricle"
+    ]
+   },
+   {
+    "q": "Which blood vessel carries oxygenated blood from the lungs to the heart?",
+    "o": [
+     "Pulmonary artery",
+     "Pulmonary vein",
+     "Vena cava",
+     "Aorta"
+    ]
+   },
+   {
+    "q": "Why does the left ventricle have a thicker wall than the right ventricle?",
+    "o": [
+     "It holds more oxygen",
+     "It pumps blood at higher pressure around the whole body",
+     "It contracts before the right ventricle",
+     "It pumps blood to the lungs"
+    ]
+   },
+   {
+    "q": "What do the coronary arteries do?",
+    "o": [
+     "Carry blood from the lungs to the heart",
+     "Carry oxygenated blood to the heart muscle",
+     "Carry deoxygenated blood to the lungs",
+     "Stop blood flowing backwards in the heart"
+    ]
+   },
+   {
+    "q": "What happens in coronary heart disease?",
+    "o": [
+     "A pathogen infects the heart muscle",
+     "The heart valves stop closing",
+     "Layers of fatty material build up inside the coronary arteries",
+     "The septum develops a hole"
+    ]
+   },
+   {
+    "q": "How do statins help people with coronary heart disease?",
+    "o": [
+     "They widen the artery straight away",
+     "They dissolve blood clots in the artery",
+     "They reduce blood cholesterol, which slows the build-up of fatty material",
+     "They stop the heart muscle needing oxygen"
+    ]
+   },
+   {
+    "q": "A patient is given a mechanical heart valve. Which is a disadvantage of this valve?",
+    "o": [
+     "It must be replaced every year",
+     "It increases the risk of blood clots, so they take anticoagulant medicine for life",
+     "It is rejected by the immune system",
+     "It can only be fitted to children"
+    ]
+   },
+   {
+    "q": "After a heart transplant, why must the patient take drugs for the rest of their life?",
+    "o": [
+     "To lower their cholesterol",
+     "To stop their body rejecting the donor heart",
+     "To make the heart beat faster",
+     "To keep the coronary arteries open"
+    ]
+   },
+   {
+    "q": "360 cm³ of blood flows through a blood vessel in 4 minutes. What is the rate of blood flow?",
+    "o": [
+     "90 cm³/min",
+     "364 cm³/min",
+     "1440 cm³/min",
+     "0.011 cm³/min"
+    ]
+   }
+  ]
  }
 }
