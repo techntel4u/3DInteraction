@@ -6,7 +6,7 @@
 <title>Electrolysis of aqueous solutions – GCSE virtual lab</title>
 <meta name="theme-color" content="#1b2a4a">
 <link rel="icon" href="../../icons/icon-192.png">
-<script src="../../assets/stats.js?v=2"></script>
+<script src="../../assets/stats.js?v=3"></script>
 <script type="importmap">
 {"imports":{"three":"../../vendor/three/three.module.js","three/addons/":"../../vendor/three/addons/"}}
 </script>
@@ -177,6 +177,24 @@ select.btn{appearance:auto;padding-right:8px}
   .panel{left:auto;right:8px;top:8px;bottom:8px;max-height:none;width:min(440px,calc(100% - 16px))}
   #hint{top:auto!important;bottom:70px;left:auto;right:12px;transform:none;max-width:min(420px,calc(100% - 340px))}
 }
+#routeTag .sm{display:none}
+@media (max-width:760px), (max-height:500px){#routeTag .lg{display:none}#routeTag .sm{display:inline}}
+#routeTag{font-size:12px;font-weight:800;color:#7a3e00;background:#fff3e0;border:1px solid #f0c48a;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.apq{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+.apq .ctx{margin:0 0 4px}
+.apq fieldset{border:0;margin:8px 0 0;padding:0;min-width:0}
+.apq legend{font-weight:700;margin-bottom:4px;padding:0}
+.apq label.ch{display:flex;gap:8px;align-items:flex-start;min-height:40px;padding:7px 10px;border:1px solid #c5cedd;border-radius:10px;margin:5px 0;cursor:pointer;font-size:14.5px;background:#fff}
+.apq label.ch input{margin-top:3px;flex:none}
+.apq label.ch:focus-within{outline:3px solid #4f7cff;outline-offset:1px}
+.apq label.ch.right{background:#e6f6ea;border-color:#3c9a5a}
+.apq label.ch.wrong{background:#fde8e8;border-color:#c24141}
+.apq .why{margin:6px 0 0;font-size:14px;color:#24442c}
+.apbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+#apHead{font-weight:800;color:var(--navy)}
+.callout{background:#f4f6fa;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+.react{font-size:14px;background:#f4f6fa;border-radius:10px;padding:8px 10px;margin:8px 0}
+.react b{color:var(--navy)}
 /* the canvas must fill the screen in CSS pixels, or high-DPI phones only show its top-left quarter */
 #c3d{width:100%!important;height:100%!important}
 #bMin{margin-left:auto;width:36px;min-width:36px;min-height:36px;font-size:16px}
@@ -300,10 +318,10 @@ select.btn{appearance:auto;padding-right:8px}
 @media (min-width:761px) and (max-width:1100px){ #legend{top:132px!important} }
 @media print{
   body *{visibility:hidden!important}
-  #pResults, #pResults *{visibility:visible!important}
-  #pResults{position:absolute!important;inset:0 auto auto 0!important;width:100%!important;max-width:none!important;height:auto!important;transform:none!important;box-shadow:none!important;border:0!important;overflow:visible!important}
-  #pResults .body{overflow:visible!important;max-height:none!important}
-  #pResults header button, #res .resbtns{display:none!important}
+  .panel.open, .panel.open *{visibility:visible!important}
+  .panel.open{position:absolute!important;inset:0 auto auto 0!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;transform:none!important;box-shadow:none!important;border:0!important;overflow:visible!important}
+  .panel.open .body{overflow:visible!important;max-height:none!important}
+  .panel.open header button, #res .resbtns, .apbar{display:none!important}
 }
 </style>
 </head>
@@ -331,7 +349,7 @@ select.btn{appearance:auto;padding-right:8px}
   <div id="legend" aria-label="Ion key"></div>
 
   <section id="stage" aria-live="polite">
-    <div class="row1"><span id="stageNum">1 / 10</span><span id="partTag">Plan</span><button class="btn icon" id="bMin" aria-expanded="true" title="Hide or show the text" aria-label="Hide the text">▾</button></div>
+    <div class="row1"><span id="stageNum">1 / 10</span><span id="partTag">Plan</span><span id="routeTag" hidden></span><button class="btn icon" id="bMin" aria-expanded="true" title="Hide or show the text" aria-label="Hide the text">▾</button></div>
     <h2 id="stageName" style="margin-top:6px">–</h2>
     <div id="dots" role="tablist" aria-label="Stages"></div>
     <p id="caption"></p>
@@ -379,6 +397,10 @@ select.btn{appearance:auto;padding-right:8px}
     <header><h2 id="hQuiz">Test yourself</h2><span id="score"></span><button class="btn icon" data-close aria-label="Close">✕</button></header>
     <div class="body" id="quizBody"></div>
   </aside>
+  <aside class="panel" id="pApply" role="dialog" aria-modal="true" aria-labelledby="hApply">
+    <header><h2 id="hApply">Apply it</h2><span id="apHead"></span><button class="btn icon" data-close aria-label="Close">✕</button></header>
+    <div class="body" id="applyBody"></div>
+  </aside>
   <aside class="panel" id="pTeacher" role="dialog" aria-modal="true" aria-labelledby="hTeacher">
     <header><h2 id="hTeacher">Teacher notes</h2><button class="btn icon" data-close aria-label="Close">✕</button></header>
     <div class="body tn" id="teacherBody"></div>
@@ -392,6 +414,10 @@ select.btn{appearance:auto;padding-right:8px}
       <tr><td><kbd>L</kbd></td><td>Show all labels</td></tr>
       <tr><td><kbd>I</kbd></td><td>Show or hide the ions</td></tr>
       <tr><td><kbd>R</kbd></td><td>Open the results table</td></tr>
+      <tr><td><kbd>Q</kbd></td><td>Test yourself (practice questions)</td></tr>
+      <tr><td><kbd>A</kbd></td><td>Apply it (the marked task)</td></tr>
+      <tr><td><kbd>S</kbd></td><td>Sound on or off</td></tr>
+      <tr><td><kbd>Tab</kbd></td><td>Move between buttons and choices</td></tr>
       <tr><td><kbd>Esc</kbd></td><td>Close a panel</td></tr>
     </table>
     <p class="note">Drag to turn the bench. Pinch or scroll to zoom. Right-drag or two fingers to move. Tap a piece of equipment to see what it does.</p>
@@ -527,9 +553,31 @@ const CHALLENGE = [
    why:'Silver is less reactive than hydrogen, so silver forms at the negative electrode. Nitrate is not a halide ion, so oxygen forms at the positive electrode.'}
 ];
 
+/* Apply it: a marked task on examples pupils have not met in the lab. One attempt, no hints. */
+const REACTIVITY = ['potassium','sodium','lithium','calcium','magnesium','zinc','iron','hydrogen','copper','silver','gold'];
+const APPLY = [
+  {ctx:"A jeweller coats a ring with gold. The ring is the negative electrode in gold chloride solution.", parts:[
+    {q:"What forms on the ring (the negative electrode)?", o:["Hydrogen","Gold","Chlorine","Oxygen"], a:1, why:"Gold is less reactive than hydrogen, so gold is produced."},
+    {q:"What forms at the positive electrode?", o:["Oxygen","Chlorine","Gold","Hydrogen"], a:1, why:"Chloride is a halide ion, so chlorine is produced."},
+    {q:"Which reason explains what forms on the ring?", o:["Gold ions are negative","Gold is less reactive than hydrogen","Gold is more reactive than hydrogen","The ring is made of metal"], a:1, why:"A metal less reactive than hydrogen is produced at the negative electrode."}]},
+  {ctx:"Potassium sulfate solution is electrolysed using graphite electrodes.", parts:[
+    {q:"What forms at the negative electrode?", o:["Potassium","Hydrogen","Sulfur","Oxygen"], a:1, why:"Potassium is more reactive than hydrogen, so hydrogen is produced."},
+    {q:"What forms at the positive electrode?", o:["Sulfur","Oxygen","Hydrogen","Potassium"], a:1, why:"There are no halide ions, so oxygen is produced."},
+    {q:"Where does the gas at the positive electrode come from?", o:["Sulfate ions","Hydroxide ions from water","The graphite electrode","Potassium ions"], a:1, why:"Sulfate ions are not discharged. Water breaks down to give hydroxide ions, which give oxygen."}]},
+  {ctx:"A pupil electrolyses an unlabelled solution. The gas at the negative electrode burns with a squeaky pop. The gas at the positive electrode bleaches damp litmus paper.", parts:[
+    {q:"Which solution could it be?", o:["Copper chloride","Potassium chloride","Sodium sulfate","Silver nitrate"], a:1, why:"Hydrogen means the metal is more reactive than hydrogen. Chlorine means the solution contains chloride ions."},
+    {q:"Which observation rules out copper chloride?", o:["The litmus paper was bleached","The squeaky pop at the negative electrode","Bubbles at the positive electrode","The solution conducted electricity"], a:1, why:"Copper chloride gives copper at the negative electrode, not hydrogen."}]},
+  {ctx:"Sam says: “Magnesium chloride solution will give magnesium at the negative electrode, because magnesium ions are positive.”", parts:[
+    {q:"Is Sam right?", o:["Yes. Positive ions always form the metal.","No. Hydrogen forms, because magnesium is more reactive than hydrogen.","No. Chlorine forms at the negative electrode.","Yes. Magnesium is less reactive than hydrogen."], a:1, why:"Magnesium is more reactive than hydrogen, so hydrogen is produced at the negative electrode."}]}
+];
+const APPLY_MAX = APPLY.reduce((n,it)=>n+it.parts.length, 0);
+
 /* ---------------------------------------------------------------- helpers */
 const $ = s => document.querySelector(s);
 const qs = new URLSearchParams(location.search);
+// Short route: opens at the misconception stage (sodium chloride gives hydrogen, not sodium), then the explanation,
+// the rules and the marked task. About 10 minutes. Share as student.html?route=short
+const ROUTE = qs.get('route')==='short' ? [4,7,8] : null;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let rngSeed = 7654321;
 const rnd = () => { rngSeed = (rngSeed * 1664525 + 1013904223) >>> 0; return rngSeed / 4294967296; };
@@ -904,6 +952,15 @@ let stageIdx = 0, playing = !reduceMotion, speed = 1, autoTour = false, autoTime
 $('#dots').innerHTML = STAGES.map((s,i)=>`<button class="dot" role="tab" aria-label="Stage ${i+1}: ${s.name}" data-i="${i}"></button>`).join('');
 $('#dots').addEventListener('click', e=>{ const b=e.target.closest('.dot'); if(b) goStage(+b.dataset.i); });
 function setIons(on){ ionMesh.visible = on; $('#bIons').setAttribute('aria-pressed', on); $('#legend').classList.toggle('on', on); }
+function routeNext(d){
+  if(!ROUTE) return stageIdx + d;
+  const p = ROUTE.indexOf(stageIdx);
+  if(p < 0) return stageIdx + d;
+  if(p + d >= ROUTE.length) return 'apply';
+  return ROUTE[Math.max(0, p + d)];
+}
+function atEnd(){ return ROUTE ? stageIdx===ROUTE[ROUTE.length-1] : stageIdx===STAGES.length-1; }
+function stepStage(d){ const n = routeNext(d); if(n==='apply'){ openApply(); return; } goStage(n); }
 function goStage(i, speak=true){
   tourWait = null; clearTimeout(autoTimer); clearInterval(tourTick); tourCount = 0;
   stageIdx = Math.max(0, Math.min(STAGES.length-1, i));
@@ -919,8 +976,14 @@ function goStage(i, speak=true){
   renderLab(S);
   goCam(S.cam); $('#cam').value = S.cam;
   refreshLabels();
-  $('#bPrev').disabled = stageIdx===0;
-  $('#bNext').disabled = stageIdx===STAGES.length-1;
+  const rp = ROUTE ? ROUTE.indexOf(stageIdx) : -1;
+  $('#routeTag').hidden = !ROUTE;
+  if(ROUTE) $('#routeTag').innerHTML = rp >= 0 ? `<span class="lg">Short route ${rp+1} of ${ROUTE.length}</span><span class="sm">Route ${rp+1}/${ROUTE.length}</span>` : 'Short route';
+  $('#bPrev').disabled = ROUTE && rp >= 0 ? rp===0 : stageIdx===0;
+  const toApply = (ROUTE && rp===ROUTE.length-1) || (!ROUTE && stageIdx===STAGES.length-1);
+  $('#bNext').disabled = false;
+  $('#bNext').textContent = toApply ? 'Apply it ▶' : 'Next ▶';
+  $('#bNext').title = toApply ? 'Open the marked task' : 'Next stage (→)';
   if(stageIdx===STAGES.length-1) window.simStats && simStats.once('tour-complete');
   if(speak) narrate(S);
   syncStageH();
@@ -959,7 +1022,7 @@ function renderLab(S){
       <label class="small" for="cP${i}">+ electrode</label><select id="cP${i}">${opt('', '', 'Choose…')}${c.opts.map(p=>opt(p))}</select></div>
       <div class="small" id="cF${i}" role="status"></div>`).join('') + `<div class="lrow"><button class="btn seg" id="cCheck">Check my predictions</button></div>`;
   } else if(S.lab==='write'){
-    h = `<div class="lrow"><button class="btn primary" id="openRes">📝 Open the results table</button></div>`;
+    h = `<div class="lrow"><button class="btn primary" id="openRes">📝 Open the results table</button><button class="btn" id="openApply">Then: Apply it</button></div>`;
   }
   if(h && tourWait) h = `<div class="tourwait" role="status">${tourCount ? '✓' : '⏸ Auto tour is waiting.'} ${waitMsg()}</div>` + h;
   L.innerHTML = h; L.classList.toggle('on', !!h);
@@ -984,6 +1047,7 @@ function renderLab(S){
     syncStageH(); checkTourWait();
   };
   const orr = $('#openRes'); if(orr) orr.onclick = ()=>openPanel('#pResults');
+  const oap = $('#openApply'); if(oap) oap.onclick = openApply;
   syncStageH();
 }
 function segBtns(group, items, cur){ return items.map(([v,t])=>`<button class="btn seg" data-g="${group}" data-v="${v}" aria-pressed="${v===cur}">${t}</button>`).join(''); }
@@ -1106,13 +1170,13 @@ function startCarryOn(S){
     if(!autoTour || tourWait!==S || STAGES[stageIdx]!==S){ clearInterval(tourTick); tourCount = 0; return; }
     if(narrating() || state.test || document.querySelector('.panel.open')) return;   // wait while a result is being read out or a panel is open
     tourCount--; const n = $('#tourCount'); if(n) n.textContent = tourCount;
-    if(tourCount <= 0){ clearInterval(tourTick); tourCount = 0; tourWait = null; goStage(stageIdx+1); }
+    if(tourCount <= 0){ clearInterval(tourTick); tourCount = 0; tourWait = null; stepStage(1); }
   }, 1000);
 }
-function carryOnNow(){ clearInterval(tourTick); tourCount = 0; tourWait = null; goStage(stageIdx+1); }
+function carryOnNow(){ clearInterval(tourTick); tourCount = 0; tourWait = null; stepStage(1); }
 function waitMsg(){
   const S = tourWait; if(!S) return '';
-  if(tourCount) return `Well done. ${S.lab==='run' ? 'Read the results and record them.' : 'Read the explanations.'} The tour carries on in <span id="tourCount">${tourCount}</span> s. <button class="btn seg" id="carryOn">Carry on now ▶</button>`;
+  if(tourCount) return `Well done. ${S.lab==='run' ? 'Read the results and record them.' : 'Read the explanations.'} ${atEnd() ? 'Apply it opens' : 'The tour carries on'} in <span id="tourCount">${tourCount}</span> s. <button class="btn seg" id="carryOn">Carry on now ▶</button>`;
   if(S.lab==='challenge') return 'Choose the products for both solutions, then check your predictions.';
   const pr = preds[state.sol] || {};
   if(!(pr.neg && pr.pos)) return 'Make your predictions for both electrodes. The power switches on when you have chosen.';
@@ -1130,8 +1194,8 @@ function narrate(S){
   clearTimeout(autoTimer);
   const words = S.text.split(/\s+/).length;
   const readMs = Math.max(6000, words/2.6*1000 + 1500);
-  const next = ()=>{ if(autoTour && stageIdx < STAGES.length-1){ if(needsPupils(S)){ tourWait = S; renderLab(S); checkTourWait(); return; } autoTimer = setTimeout(()=>goStage(stageIdx+1), 1500); }
-    else if(autoTour){ setAuto(false); setTimeout(()=>{ if(!narrating()) say('Tour complete. Now try Test yourself.'); }, 600); } };
+  const next = ()=>{ if(autoTour && !atEnd()){ if(needsPupils(S)){ tourWait = S; renderLab(S); checkTourWait(); return; } autoTimer = setTimeout(()=>stepStage(1), 1500); }
+    else if(autoTour){ if(needsPupils(S)){ tourWait = S; renderLab(S); checkTourWait(); return; } setAuto(false); if(ROUTE){ setTimeout(openApply, 800); return; } setTimeout(()=>{ if(!narrating()) say('Tour complete. Now try Test yourself.'); }, 600); } };
   const my = ++narrId;
   let done = false; const fin = ()=>{ if(done || my!==narrId || STAGES[stageIdx]!==S) return; done = true; next(); };
   if(!say(S.text, fin)){ if(autoTour) autoTimer = setTimeout(fin, readMs); return; }
@@ -1148,8 +1212,8 @@ function startAudio(e){
 
 $('#bSound').onclick = ()=>{ soundOn = !soundOn; $('#bSound').textContent = soundOn?'🔊':'🔇'; $('#bSound').setAttribute('aria-pressed', soundOn); if(!soundOn){ try{speechSynthesis.cancel();}catch(e){} __stopClip(); $('#hint').style.display='none'; } else if(audioReady) narrate(STAGES[stageIdx]); };
 $('#bMin').onclick = ()=>{ const m = $('#stage').classList.toggle('min'); $('#bMin').textContent = m?'▴':'▾'; $('#bMin').setAttribute('aria-expanded', !m); $('#bMin').setAttribute('aria-label', m?'Show the text':'Hide the text'); syncStageH(); goCam($('#cam').value); };
-$('#bPrev').onclick = ()=>goStage(stageIdx-1);
-$('#bNext').onclick = ()=>goStage(stageIdx+1);
+$('#bPrev').onclick = ()=>stepStage(-1);
+$('#bNext').onclick = ()=>{ if((ROUTE && ROUTE.indexOf(stageIdx)===ROUTE.length-1) || (!ROUTE && stageIdx===STAGES.length-1)) openApply(); else stepStage(1); };
 $('#bAuto').onclick = ()=>setAuto(!autoTour);
 $('#bPlay').onclick = ()=>setPlaying(!playing);
 function setPlaying(on){ playing = on; $('#bPlay').textContent = on?'⏸':'▶'; $('#bPlay').setAttribute('aria-label', on?'Pause':'Play'); }
@@ -1161,22 +1225,29 @@ $('#bIons').onclick = ()=>setIons(!ionMesh.visible);
 $('#bReset').onclick = ()=>{ resetCell(); renderLab(STAGES[stageIdx]); };
 
 /* panels */
-function openPanel(id){ closeAll(); $(id).classList.add('open'); if(id!=='#helpPop') $('#backdrop').classList.add('open'); const c=$(id).querySelector('[data-close]'); c && c.focus(); if(id==='#pResults') renderResults(); }
-function closeAll(){ document.querySelectorAll('.panel.open,#helpPop.open,.backdrop.open').forEach(e=>e.classList.remove('open')); }
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
-$('#backdrop').onclick = closeAll;
+let lastFocus = null;
+function openPanel(id){ if(!document.querySelector('.panel.open')) lastFocus = document.activeElement; closeAll(true); $(id).classList.add('open'); if(id!=='#helpPop') $('#backdrop').classList.add('open'); const c=$(id).querySelector('[data-close]'); c && c.focus(); if(id==='#pResults') renderResults(); }
+function closeAll(keep){ const was = !!document.querySelector('.panel.open'); document.querySelectorAll('.panel.open,#helpPop.open,.backdrop.open').forEach(e=>e.classList.remove('open'));
+  if(was && !keep && lastFocus && lastFocus.focus){ try{ lastFocus.focus(); }catch(e){} lastFocus = null; } }
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeAll());
+$('#backdrop').onclick = ()=>closeAll();
 $('#bLearn').onclick = ()=>openPanel('#pLearn');
 $('#bResults').onclick = ()=>openPanel('#pResults');
 $('#bQuiz').onclick = ()=>openPanel('#pQuiz');
 $('#bHelp').onclick = ()=>{ $('#helpPop').classList.contains('open') ? closeAll() : openPanel('#helpPop'); };
 document.addEventListener('pointerdown', e=>{ const hp=$('#helpPop'); if(hp.classList.contains('open') && !hp.contains(e.target) && e.target!==$('#bHelp')) hp.classList.remove('open'); });
 window.addEventListener('keydown', e=>{
+  if(e.key==='Tab'){ const pn = document.querySelector('.panel.open'); if(pn){ const f = [...pn.querySelectorAll('button,select,textarea,input,a[href]')].filter(x=>!x.disabled && x.offsetParent);
+    if(f.length){ const i = f.indexOf(document.activeElement); if(e.shiftKey && i<=0){ e.preventDefault(); f[f.length-1].focus(); } else if(!e.shiftKey && (i===f.length-1 || i<0)){ e.preventDefault(); f[0].focus(); } } } return; }
   if((e.target.tagName==='INPUT' || e.target.tagName==='TEXTAREA' || e.target.tagName==='SELECT') && e.key!=='Escape') return;
   if(e.key==='Escape') return closeAll();
   if(document.querySelector('.panel.open')) return;
   if(e.key===' '){ e.preventDefault(); setPlaying(!playing); }
-  else if(e.key==='ArrowRight') goStage(stageIdx+1);
-  else if(e.key==='ArrowLeft') goStage(stageIdx-1);
+  else if(e.key==='ArrowRight'){ if(!atEnd()) stepStage(1); }
+  else if(e.key==='ArrowLeft') stepStage(-1);
+  else if(e.key==='a'||e.key==='A') openApply();
+  else if(e.key==='q'||e.key==='Q') openPanel('#pQuiz');
+  else if(e.key==='s'||e.key==='S') $('#bSound').click();
   else if(['1','2','3','4'].includes(e.key)){ const n=['overview','cell','neg','pos'][+e.key-1]; $('#cam').value=n; goCam(n); }
   else if(e.key==='l'||e.key==='L') $('#bLabels').click();
   else if(e.key==='i'||e.key==='I') $('#bIons').click();
@@ -1207,7 +1278,8 @@ function renderQuiz(){
       ${q.o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}
       <div class="fb"></div>
       <button class="btn showme" data-stage="${q.stage}">Show me ▶</button>
-    </div>`).join('') + `<p class="note">Tap an answer to check it. “Show me” jumps to the part of the lab that answers the question.</p>`;
+    </div>`).join('') + `<p class="note">Tap an answer to check it. “Show me” jumps to the part of the lab that answers the question.</p>
+    <div class="callout"><b>Ready for the marked task?</b> Apply it has ${APPLY_MAX} questions on examples you have not met in the lab. You get one go and no hints.<div class="apbar"><button class="btn primary" id="toApply">Apply it ▶</button></div></div>`;
   updateScore();
 }
 function updateScore(){ const n=Object.keys(answered).length, c=Object.values(answered).filter(Boolean).length; $('#score').textContent = n?`${c} / ${QUIZ.length}`:''; }
@@ -1226,12 +1298,66 @@ $('#quizBody').addEventListener('click', e=>{
   if(Object.keys(answered).length===QUIZ.length) window.simStats && simStats.once('quiz-complete');
 });
 renderQuiz();
+$('#toApply').onclick = openApply;
+
+/* Apply it: marked task, one attempt */
+const apply = store.get('gcse-electrolysis.apply', {ans:{}, done:false, score:0, name:'', at:''});
+function openApply(){ openPanel('#pApply'); renderApply(); window.simStats && simStats.once('apply-opened'); window.simStats && simStats.pilot && simStats.pilot('apply-opened'); }
+function apKey(i,j){ return i+'.'+j; }
+function renderApply(){
+  let n = 0;
+  const done = apply.done;
+  $('#apHead').textContent = done ? `${apply.score} / ${APPLY_MAX}` : '';
+  const items = APPLY.map((it,i)=>`<div class="apq"><p class="ctx"><b>${i+1}.</b> ${it.ctx}</p>${it.parts.map((pt,j)=>{ n++; const k = apKey(i,j), cur = apply.ans[k];
+      const ok = done && cur===pt.a;
+      return `<fieldset><legend>${i+1}${'abc'[j]}. ${pt.q} <span class="note">[1 mark]</span></legend>${pt.o.map((o,m)=>{
+        const cls = done ? (m===pt.a ? 'right' : (m===cur ? 'wrong' : '')) : '';
+        return `<label class="ch ${cls}"><input type="radio" name="ap${k}" value="${m}" ${cur===m?'checked':''} ${done?'disabled':''}><span>${o}${done && m===pt.a ? ' ✓' : ''}${done && m===cur && m!==pt.a ? ' ✗' : ''}</span></label>`; }).join('')}
+        ${done ? `<p class="why">${ok ? '<b>Correct.</b>' : '<b>Answer:</b>'} ${pt.why}</p>` : ''}</fieldset>`; }).join('')}</div>`).join('');
+  $('#applyBody').innerHTML = `
+    ${done ? `<div class="callout"><b>${apply.name ? apply.name + ': ' : ''}${apply.score} out of ${APPLY_MAX}</b> · ${apply.at}<br>
+        ${apply.score>=7 ? 'Strong. You applied the rules to new examples.' : apply.score>=5 ? 'Good start. Read the answers below, then look again at stages 8 and 9.' : 'Look again at stages 5, 8 and 9, then read the answers below.'}</div>
+      <div class="apbar"><button class="btn primary" id="apCopy">Copy my result</button><button class="btn" id="apPrint">🖨 Print or save as PDF</button>${TEACHER ? '<button class="btn" id="apReset">Reset (teacher)</button>' : ''}<span id="apMsg" class="note" role="status"></span></div>
+      <p class="note">Paste your result into your Google Classroom or Teams assignment, or show this screen to your teacher.</p>`
+    : `<p>Use what you found in the lab on examples you have not seen before. Work on your own: no notes, no hints, and <b>one attempt</b>. ${APPLY_MAX} marks.</p>
+      <p><label for="apName"><b>Your name</b></label><br><input id="apName" type="text" autocomplete="name" style="min-height:40px;width:100%;max-width:320px;font-size:15px;padding:6px 10px;border:1px solid #c5cedd;border-radius:10px" value="${(apply.name||'').replace(/"/g,'&quot;')}"></p>`}
+    <div class="react"><b>Reactivity series</b> (most reactive first): ${REACTIVITY.map(m=>m==='hydrogen' ? '<b>(hydrogen)</b>' : m).join(', ')}</div>
+    ${items}
+    ${done ? '' : `<div class="apbar"><button class="btn primary" id="apSubmit">Submit my answers</button><span id="apMsg" class="note" role="status"></span></div>`}
+    <p class="note">Your answers are kept in this browser on this device only.</p>`;
+  const nm = $('#apName'); if(nm) nm.oninput = ()=>{ apply.name = nm.value.trim().slice(0,60); store.set('gcse-electrolysis.apply', apply); };
+  $('#applyBody').querySelectorAll('input[type=radio]').forEach(r=>r.onchange = ()=>{ apply.ans[r.name.slice(2)] = +r.value; store.set('gcse-electrolysis.apply', apply); });
+  const sb = $('#apSubmit'); if(sb) sb.onclick = ()=>{
+    const missing = APPLY.reduce((m,it,i)=>m + it.parts.filter((pt,j)=>apply.ans[apKey(i,j)]===undefined).length, 0);
+    if(missing){ $('#apMsg').textContent = `Answer every question first (${missing} left).`; return; }
+    if(!confirm('Submit your answers? You only get one attempt.')) return;
+    apply.score = APPLY.reduce((m,it,i)=>m + it.parts.filter((pt,j)=>apply.ans[apKey(i,j)]===pt.a).length, 0);
+    apply.done = true; apply.at = new Date().toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
+    store.set('gcse-electrolysis.apply', apply);
+    const band = apply.score>=7 ? 'apply-high' : apply.score>=5 ? 'apply-mid' : 'apply-low';
+    if(window.simStats){ simStats.once('apply-submitted'); simStats.once(band); simStats.pilot && simStats.pilot(band); }
+    renderApply(); $('#apHead').focus && $('#hApply').focus();
+  };
+  const cp = $('#apCopy'); if(cp) cp.onclick = async ()=>{
+    const t = `Electrolysis: Apply it. ${apply.name || 'Name not given'}. Score ${apply.score} out of ${APPLY_MAX}. ${apply.at}.`;
+    try{ await navigator.clipboard.writeText(t); $('#apMsg').textContent = 'Copied. Paste it into your assignment.'; }catch(e){ $('#apMsg').textContent = t; }
+  };
+  const pr = $('#apPrint'); if(pr) pr.onclick = ()=>window.print();
+  const rs = $('#apReset'); if(rs) rs.onclick = ()=>{ if(!confirm('Clear this attempt on this device?')) return; apply.ans = {}; apply.done = false; apply.score = 0; apply.at = ''; store.set('gcse-electrolysis.apply', apply); renderApply(); };
+}
+$('#hApply').tabIndex = -1;
 
 /* teacher notes */
 function teacherHTML(){ return ''; }
 if(TEACHER){
   $('#badge').hidden = false; $('#bTeacher').hidden = false;
   $('#teacherBody').innerHTML = teacherHTML();
+  $('#teacherBody').querySelectorAll('[data-copy]').forEach(b=>b.onclick = async ()=>{
+    const u = new URL(b.dataset.copy, location.href); const pc = window.simStats && simStats.pilotCode && simStats.pilotCode();
+    if(pc) u.searchParams.set('pilot', pc);
+    try{ await navigator.clipboard.writeText(u.href); $('#copyMsg').textContent = 'Link copied: ' + u.href; }catch(e){ $('#copyMsg').textContent = u.href; }
+    window.simStats && simStats.pilot && simStats.pilot('copied-' + (b.dataset.copy.includes('route=short') ? 'short' : b.dataset.copy.includes('check') ? 'check' : 'full'));
+  });
   $('#bTeacher').onclick = ()=>openPanel('#pTeacher');
 }
 
@@ -1302,7 +1428,10 @@ function boot(){
   buildLabels();
   resize();
   setSpeed(+(qs.get('speed')||1));
-  const st = qs.has('stage') ? (+qs.get('stage')) : 0;
+  const st = qs.has('stage') ? (+qs.get('stage')) : ROUTE ? ROUTE[0] : 0;
+  if(qs.get('sound')==='0'){ soundOn = false; $('#bSound').textContent = '🔇'; $('#bSound').setAttribute('aria-pressed', false); $('#hint').style.display = 'none'; }
+  if(ROUTE) window.simStats && simStats.once('short-route');
+  window.simStats && simStats.pilot && simStats.pilot(TEACHER ? 'teacher-open' : ROUTE ? 'pupil-short-route' : 'pupil-open');
   goStage(st, false); goCam(STAGES[st].cam, true);
   // test hooks: ?on=1&t=12 runs the cell; ?test=pos&tool=litmus&tt=2.5 freezes a gas test
   if(qs.has('ions')) setIons(true);
@@ -1313,7 +1442,7 @@ function boot(){
   if(qs.has('cam')){ goCam(qs.get('cam'), true); }
   if(qs.has('labels')){ showAll=true; refreshLabels(); }
   if(reduceMotion) setPlaying(false);
-  if(qs.has('panel')) openPanel('#'+qs.get('panel'));
+  if(qs.has('panel')){ if(qs.get('panel')==='pApply') openApply(); else openPanel('#'+qs.get('panel')); }
   if(qs.has('nohint')) $('#hint').style.display='none';
   $('#loading').style.display='none';
   requestAnimationFrame(frame);

@@ -62,3 +62,22 @@ Not counted: staff in teacher mode, browsers with Do Not Track, automated tests.
 
 Teacher mode shows per-simulation usage (opened, narration started, tour/quiz/fault completions) from GoatCounter's public counter
 (`https://wolvcoll-3dsims.goatcounter.com/counter/<path>.json`). Requires *Settings → Allow adding visitor counts on your website* in GoatCounter. No API key is stored in the hub.
+
+## Pilots and evidence (electrolysis first)
+
+The GCSE electrolysis module carries the extra pieces from the quality bar. Copy the pattern to other modules as they reach it.
+
+| File or link | What it is |
+|---|---|
+| `student.html?route=short` | Short route, about 10 minutes: opens at the sodium chloride misconception, then the explanation, the rules and Apply it |
+| Apply it (in the lab, key `A`) | Marked task on unfamiliar examples: 9 marks, one attempt, no hints. Pupils copy their score into the assignment |
+| `check.html` | Week-later check: one unfamiliar example, 5 marks, teacher-marked. `check.html?paper=1` is the paper version for a comparison class |
+| `compare.html` | Teacher tool: enter both classes' marks to compare means, the share scoring 4 or 5 and a likely range for the gap. Nothing leaves the device |
+| `teacher-pack.html` | Printable teacher pack: spec map, teacher card, exam questions, mark scheme, routes, week-later check |
+| `?sound=0` | Opens any route with the sound off |
+
+**Pilot codes.** Give a pilot school a link with `?pilot=<school-code>` (letters, numbers and dashes, for example `?pilot=st-marys`). The code is remembered in that browser for 120 days. Pilot events are counted in GoatCounter as `pilot/<code>/<sim>/<event>`, even in teacher mode, and links copied from the teacher notes carry the code to pupils. Events: `teacher-open`, `teacher-pack-open`, `compare-open`, `copied-full`, `copied-short`, `copied-check`, `pupil-open`, `pupil-short-route`, `apply-opened`, `apply-high` / `apply-mid` / `apply-low` (7–9, 5–6, 0–4 out of 9), `check-submitted`, `compare-copied`.
+
+- Did the teacher run it without help? Look for `teacher-open`, a `copied-*` event and pupil events under the same code, with no support request.
+- Did they choose a second module? Look for `teacher-open` under the same code on another sim, without being sent a link to it.
+- The code names a school, never a person. Mention it in the pilot agreement and privacy notice.

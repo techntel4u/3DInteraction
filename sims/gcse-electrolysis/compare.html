@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electrolysis: compare week-later check results</title>
+<meta name="theme-color" content="#1b2a4a">
+<link rel="icon" href="../../icons/icon-192.png">
+<script src="../../assets/stats.js?v=3"></script>
+<style>
+:root{--navy:#1b2a4a;--ink:#1d2433;--muted:#4a5568;--line:#d5dbe5;--bg:#eef1f5;--a:#2f5fc4;--b:#c07a12}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);line-height:1.5}
+main{max-width:860px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+h1{font-size:22px;color:var(--navy);margin:4px 0 2px}
+h2{font-size:17px;color:var(--navy);margin:0 0 8px}
+.sub{color:var(--muted);font-size:14px;margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+label{font-weight:700;display:block;margin:8px 0 4px}
+input[type=text],textarea{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid #c5cedd;border-radius:10px;min-height:44px}
+textarea{min-height:110px;font-family:ui-monospace,Menlo,Consolas,monospace}
+input:focus-visible,textarea:focus-visible,.btn:focus-visible{outline:3px solid #4f7cff;outline-offset:2px}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--navy);font:inherit;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.note{font-size:13px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--navy)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.key{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.dist{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;height:150px;margin-top:8px}
+.dist .col{display:flex;gap:3px;align-items:end;height:120px;justify-content:center}
+.dist .bar2{width:40%;border-radius:4px 4px 0 0;min-height:1px}
+.dist .lab{text-align:center;font-size:13px;color:var(--muted)}
+.verdict{font-weight:700;color:var(--navy)}
+ul{padding-left:20px}
+@media print{body{background:#fff}.bar,.noprint{display:none!important}.card{border:0;padding:6px 0}}
+</style>
+</head>
+<body>
+<main>
+  <p class="noprint"><a href="teacher.html" style="color:var(--navy);font-weight:700;text-decoration:none">← Teacher version</a></p>
+  <h1>Compare week-later check results</h1>
+  <p class="sub">Electrolysis of aqueous solutions · week-later check out of 5 · nothing you type leaves this device</p>
+
+  <div class="card">
+    <h2>Enter the marks</h2>
+    <p class="note" style="margin-top:0">One mark out of 5 per pupil, separated by spaces, commas or new lines. Leave out pupils who were absent.</p>
+    <div class="grid">
+      <div>
+        <label for="nA"><span class="key" style="background:var(--a)"></span>Group A</label>
+        <input id="nA" type="text" value="Taught with the simulation">
+        <label for="mA">Marks</label>
+        <textarea id="mA" placeholder="5 4 3 5 2 4"></textarea>
+      </div>
+      <div>
+        <label for="nB"><span class="key" style="background:var(--b)"></span>Group B</label>
+        <input id="nB" type="text" value="Taught with usual resources">
+        <label for="mB">Marks</label>
+        <textarea id="mB" placeholder="3 4 2 5 3 1"></textarea>
+      </div>
+    </div>
+    <p class="note" id="warn" role="status"></p>
+  </div>
+
+  <div class="card" id="out">
+    <h2>Results</h2>
+    <table>
+      <thead><tr><th></th><th id="hA">Group A</th><th id="hB">Group B</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+    <div class="dist" id="dist" aria-label="Number of pupils on each mark"></div>
+    <p class="note">Bars show the share of each group on each mark, from 0 to 5.</p>
+    <p class="verdict" id="verdict"></p>
+    <div class="bar"><button class="btn primary" id="copy">Copy a summary</button><button class="btn" onclick="print()">🖨 Print</button><span class="note" id="msg" role="status"></span></div>
+  </div>
+
+  <div class="card">
+    <h2>Mark scheme</h2>
+    <table>
+      <thead><tr><th>Question</th><th>Answer</th><th>Marks</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Hydrogen. Allow H₂. Do not allow hydrogen ions.</td><td class="n">1</td></tr>
+        <tr><td>2</td><td>Bromine. Allow Br₂. Do not allow bromide.</td><td class="n">1</td></tr>
+        <tr><td>3</td><td>Any three of:
+          <ul><li>calcium is more reactive than hydrogen</li>
+          <li>so hydrogen is produced (at the negative electrode) instead of calcium</li>
+          <li>the hydrogen ions come from water (molecules breaking down)</li>
+          <li>hydrogen ions are discharged / gain electrons, not calcium ions</li></ul>
+          A statement that only says calcium ions are positive scores 0. Do not credit electrons moving through the solution.</td><td class="n">3</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Making the comparison fair</h2>
+    <ul>
+      <li>Pick two classes with similar prior attainment, taught the topic in the same week.</li>
+      <li>Set the check about a week after the lesson, on the same day for both classes. Group B uses the <a href="check.html?paper=1">paper version</a>, which has the same wording.</li>
+      <li>Shuffle both groups' answers together and mark them without knowing which group each came from.</li>
+      <li>Classes of 20 to 30 give noisy averages. Treat a small gap as a reason to repeat the check with another pair of classes, not as proof.</li>
+    </ul>
+  </div>
+</main>
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  var KEY = 'gcse-electrolysis.compare';
+  var st = {}; try{ st = JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){}
+  ['nA','nB','mA','mB'].forEach(function(id){ if(st[id] != null) $('#'+id).value = st[id]; $('#'+id).addEventListener('input', function(){ st[id] = $('#'+id).value; try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} run(); }); });
+  function parse(t){ var bad = 0, out = []; (t.match(/[^\s,;]+/g) || []).forEach(function(x){ var v = Number(x); if(Number.isInteger(v) && v >= 0 && v <= 5) out.push(v); else bad++; }); return {v: out, bad: bad}; }
+  function stats(v){ var n = v.length; if(!n) return null; var m = v.reduce(function(a,b){return a+b;},0)/n;
+    var sd = n > 1 ? Math.sqrt(v.reduce(function(a,b){return a+(b-m)*(b-m);},0)/(n-1)) : 0;
+    return {n:n, mean:m, sd:sd, top:v.filter(function(x){return x>=4;}).length/n, zero:v.filter(function(x){return x<=1;}).length/n, dist:[0,1,2,3,4,5].map(function(k){ return v.filter(function(x){return x===k;}).length/n; })}; }
+  var f1 = function(x){ return x.toFixed(1); }, pc = function(x){ return Math.round(x*100) + '%'; };
+  var summary = '';
+  function run(){
+    var a = parse($('#mA').value), b = parse($('#mB').value);
+    $('#warn').textContent = (a.bad || b.bad) ? 'Ignored ' + (a.bad + b.bad) + ' entries that were not whole numbers from 0 to 5.' : '';
+    var A = stats(a.v), B = stats(b.v), nA = $('#nA').value || 'Group A', nB = $('#nB').value || 'Group B';
+    $('#hA').textContent = nA; $('#hB').textContent = nB;
+    var row = function(lbl, fa, fb){ return '<tr><th scope="row">' + lbl + '</th><td class="n">' + (A ? fa(A) : '–') + '</td><td class="n">' + (B ? fb(B) : '–') + '</td></tr>'; };
+    $('#tb').innerHTML = row('Pupils', function(s){return s.n;}, function(s){return s.n;}) +
+      row('Mean mark (out of 5)', function(s){return f1(s.mean);}, function(s){return f1(s.mean);}) +
+      row('Scoring 4 or 5', function(s){return pc(s.top);}, function(s){return pc(s.top);}) +
+      row('Scoring 0 or 1', function(s){return pc(s.zero);}, function(s){return pc(s.zero);});
+    $('#dist').innerHTML = [0,1,2,3,4,5].map(function(k){
+      var h = function(s){ return s ? Math.round(s.dist[k]*120) : 0; };
+      return '<div><div class="col"><div class="bar2" style="height:' + h(A) + 'px;background:var(--a)" title="' + nA + ': ' + (A ? pc(A.dist[k]) : '–') + '"></div><div class="bar2" style="height:' + h(B) + 'px;background:var(--b)" title="' + nB + ': ' + (B ? pc(B.dist[k]) : '–') + '"></div></div><div class="lab">' + k + '</div></div>'; }).join('');
+    var v = '';
+    summary = '';
+    if(A && B){
+      var d = A.mean - B.mean, se = Math.sqrt(A.sd*A.sd/A.n + B.sd*B.sd/B.n), lo = d - 1.96*se, hi = d + 1.96*se;
+      var dir = d > 0 ? nA + ' scored higher' : d < 0 ? nB + ' scored higher' : 'The two groups scored the same';
+      v = dir + (d ? ' by ' + f1(Math.abs(d)) + ' marks on average' : '') + '. ';
+      if(A.n < 10 || B.n < 10) v += 'With fewer than 10 pupils in a group, treat this as a first look only.';
+      else if(lo > 0 || hi < 0) v += 'The likely range for the gap is ' + f1(lo) + ' to ' + f1(hi) + ' marks, which does not include zero, so the difference is unlikely to be chance alone.';
+      else v += 'The likely range for the gap is ' + f1(lo) + ' to ' + f1(hi) + ' marks, which includes zero, so this is not clear evidence of a difference.';
+      summary = 'Electrolysis week-later check (out of 5). ' + nA + ': ' + A.n + ' pupils, mean ' + f1(A.mean) + ', ' + pc(A.top) + ' scored 4 or 5. ' + nB + ': ' + B.n + ' pupils, mean ' + f1(B.mean) + ', ' + pc(B.top) + ' scored 4 or 5. ' + v;
+    } else if(A || B){ v = 'Enter marks for both groups to compare them.'; }
+    $('#verdict').textContent = v;
+  }
+  $('#copy').onclick = function(){ if(!summary){ $('#msg').textContent = 'Enter marks for both groups first.'; return; }
+    if(navigator.clipboard) navigator.clipboard.writeText(summary).then(function(){ $('#msg').textContent = 'Summary copied.'; window.simStats && simStats.pilot('compare-copied'); }, function(){ $('#msg').textContent = summary; });
+    else $('#msg').textContent = summary; };
+  run();
+})();
+</script>
+</body>
+</html>

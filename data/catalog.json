@@ -892,10 +892,10 @@
   {
    "id": "gcse-electrolysis",
    "title": "Electrolysis of aqueous solutions (required practical)",
-   "summary": "A virtual version of the AQA required practical. Set up the cell with graphite electrodes, predict the products, then electrolyse copper chloride, sodium chloride, copper sulfate and sodium sulfate solutions. Collect the gases, test them with a burning splint, a glowing splint or damp litmus paper, watch the ions move, and work out the rules for each electrode. Finish with a printable results table and conclusion.",
+   "summary": "A virtual version of the AQA required practical. Set up the cell with graphite electrodes, predict the products, then electrolyse copper chloride, sodium chloride, copper sulfate and sodium sulfate solutions. Collect the gases, test them with a burning splint, a glowing splint or damp litmus paper, watch the ions move, and work out the rules for each electrode. Finish with a printable results table and conclusion, then Apply it: a marked task on examples pupils have not met. A short route opens straight at the sodium chloride test for a 10-minute slot, and a week-later check shows whether pupils can still apply the rules.",
    "level": "GCSE (Key Stage 4)",
    "spec": "AQA GCSE Chemistry (8462) 4.4.3.4, required practical 3, and Combined Science: Trilogy (8464) 5.4.3.4, required practical 9. Gas tests: 4.8.2 / 5.8.2",
-   "minutes": "30–45 min",
+   "minutes": "10 min (short route) or 30–45 min",
    "tags": [
     "Required practical",
     "Electrolysis",
@@ -922,9 +922,10 @@
    "updated": "2026-12-05",
    "added": "2026-12-05",
    "classroomTitle": "Electrolysis of aqueous solutions – virtual required practical (GCSE Chemistry)",
-   "instructions": "Open the link and work through the virtual lab (30–45 minutes). Use headphones and keep the sound on.\n1. Stage 1: write your hypothesis. Predict the product at each electrode for all four solutions.\n2. Stages 4–7: for each solution, choose your predictions, switch on, then test each electrode. Pick the right test for each gas.\n3. Stage 8: explain why sodium chloride solution gives hydrogen, not sodium, at the negative electrode.\n4. Stage 9: use the rules to predict the products for the two new solutions.\n5. Stage 10: complete the results table, check it, and write your conclusion. Print it or save it as a PDF.\n6. Test yourself: answer the 9 questions.\nHand in your printed results table and your quiz score.",
+   "instructions": "Open the link and work through the virtual lab (30–45 minutes). Use headphones and keep the sound on.\n1. Stage 1: write your hypothesis. Predict the product at each electrode for all four solutions.\n2. Stages 4–7: for each solution, choose your predictions, switch on, then test each electrode. Pick the right test for each gas.\n3. Stage 8: explain why sodium chloride solution gives hydrogen, not sodium, at the negative electrode.\n4. Stage 9: use the rules to predict the products for the two new solutions.\n5. Stage 10: complete the results table, check it, and write your conclusion. Print it or save it as a PDF.\n6. Apply it: answer the 9 questions on your own. You get one go and no hints.\nCopy your Apply it score into this assignment and hand in your printed results table.",
    "transcript": "sims/gcse-electrolysis/transcript.html",
-   "worksheet": "sims/gcse-electrolysis/worksheet.html"
+   "worksheet": "sims/gcse-electrolysis/worksheet.html",
+   "teacherPack": "sims/gcse-electrolysis/teacher-pack.html"
   }
  ],
  "courseInstructions": "Open the link to see the 3D simulations on this page. Work through each one, starting with the Guided tour (use headphones and press Sound on), then try Build it, Spot the faults and Test yourself. Note your quiz score for each simulation.",

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electrolysis: week-later check</title>
+<meta name="theme-color" content="#1b2a4a">
+<link rel="icon" href="../../icons/icon-192.png">
+<script src="../../assets/stats.js?v=3"></script>
+<style>
+:root{--navy:#1b2a4a;--ink:#1d2433;--muted:#4a5568;--line:#d5dbe5;--bg:#eef1f5}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+h1{font-size:22px;color:var(--navy);margin:4px 0 2px}
+.sub{color:var(--muted);font-size:14px;margin:0}
+h2{font-size:17px;color:var(--navy);margin:0 0 8px}
+label{font-weight:700;display:block;margin:10px 0 4px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px solid #c5cedd;border-radius:10px;min-height:44px}
+textarea{min-height:130px;resize:vertical}
+input:focus-visible,textarea:focus-visible,.btn:focus-visible{outline:3px solid #4f7cff;outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>div{flex:1;min-width:200px}
+.react{background:#f4f6fa;border-radius:10px;padding:8px 12px;font-size:15px}
+.mk{color:var(--muted);font-weight:600;font-size:14px}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--navy);font:inherit;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.note{font-size:13px;color:var(--muted)}
+.lines{display:none}
+.done{background:#e6f6ea;border-color:#3c9a5a}
+body.paper .inp{display:none}
+body.paper .lines{display:block;border-bottom:1px solid #999;height:32px}
+body.paper .online{display:none}
+@media print{
+  body{background:#fff}
+  main{padding:0;max-width:none}
+  .card{border:0;padding:6px 0;margin:6px 0}
+  .bar,.online,.noprint{display:none!important}
+}
+</style>
+</head>
+<body>
+<main>
+  <p class="noprint"><a href="../../index.html" style="color:var(--navy);font-weight:700;text-decoration:none">← Hub</a></p>
+  <h1>Electrolysis: week-later check</h1>
+  <p class="sub">GCSE Chemistry and Combined Science (AQA) · 4.4.3.4 / 5.4.3.4 · 5 marks · about 5 minutes</p>
+
+  <div class="card">
+    <p style="margin:0"><b>Work on your own.</b> No notes, no simulation and no help from anyone.</p>
+    <div class="row">
+      <div><label for="nm">Name</label><input class="inp" id="nm" type="text" autocomplete="name"><div class="lines"></div></div>
+      <div><label for="cl">Class</label><input class="inp" id="cl" type="text"><div class="lines"></div></div>
+    </div>
+  </div>
+
+  <div class="card" id="qs">
+    <div class="react"><b>Part of the reactivity series</b> (most reactive first): potassium, calcium, magnesium, <b>(hydrogen)</b>, copper, silver</div>
+    <p>Calcium bromide solution is electrolysed using graphite electrodes.</p>
+
+    <label for="q1">1. Name the product at the negative electrode. <span class="mk">[1 mark]</span></label>
+    <input class="inp" id="q1" type="text"><div class="lines"></div>
+
+    <label for="q2">2. Name the product at the positive electrode. <span class="mk">[1 mark]</span></label>
+    <input class="inp" id="q2" type="text"><div class="lines"></div>
+
+    <label for="q3">3. A pupil says: “Calcium will form at the negative electrode, because calcium ions are positive.” Explain why the pupil is wrong. <span class="mk">[3 marks]</span></label>
+    <textarea class="inp" id="q3"></textarea><div class="lines"></div><div class="lines"></div><div class="lines"></div><div class="lines"></div>
+
+    <div class="bar online">
+      <button class="btn primary" id="sub">Hand in my answers</button>
+      <span class="note" id="msg" role="status"></span>
+    </div>
+  </div>
+
+  <div class="card done online" id="fin" hidden>
+    <h2>Handed in</h2>
+    <p id="finTxt" style="margin:0"></p>
+    <div class="bar">
+      <button class="btn primary" id="copy">Copy my answers</button>
+      <button class="btn" id="print">🖨 Print or save as PDF</button>
+      <span class="note" id="msg2" role="status"></span>
+    </div>
+    <p class="note">Paste your answers into your Classroom or Teams assignment, or show this screen to your teacher. Your teacher marks this check, so the answers are not shown here.</p>
+  </div>
+
+  <div class="bar noprint" id="paperBar" hidden>
+    <button class="btn primary" onclick="print()">🖨 Print this paper version</button>
+    <span class="note">Paper version for a class that did not use the simulation. Mark both versions with the same scheme.</span>
+  </div>
+  <p class="note online">Your answers are kept in this browser on this device only.</p>
+</main>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var $ = function(s){ return document.querySelector(s); };
+  if(q.get('paper') === '1'){ document.body.classList.add('paper'); $('#paperBar').hidden = false; document.title = 'Electrolysis: week-later check (paper version)'; return; }
+  var KEY = 'gcse-electrolysis.check';
+  var st = {}; try{ st = JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){}
+  var ids = ['nm','cl','q1','q2','q3'];
+  ids.forEach(function(id){ var el = $('#'+id); if(st[id]) el.value = st[id];
+    el.addEventListener('input', function(){ if(st.done) return; st[id] = el.value.slice(0, 2000); save(); }); });
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+  function text(){ return 'Electrolysis week-later check. ' + (st.nm || 'Name not given') + (st.cl ? ', ' + st.cl : '') + ', ' + st.at + '.\n1. ' + (st.q1||'') + '\n2. ' + (st.q2||'') + '\n3. ' + (st.q3||''); }
+  function showDone(){
+    ids.forEach(function(id){ $('#'+id).readOnly = true; });
+    $('#sub').hidden = true; $('#fin').hidden = false;
+    $('#finTxt').textContent = (st.nm ? st.nm + ', you' : 'You') + ' handed this in on ' + st.at + '.';
+  }
+  $('#sub').onclick = function(){
+    if(!(st.q1 && st.q2 && st.q3 && st.q3.trim().length > 3)){ $('#msg').textContent = 'Answer all three questions first.'; return; }
+    if(!confirm('Hand in your answers? You cannot change them afterwards.')) return;
+    st.done = true; st.at = new Date().toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}); save();
+    if(window.simStats){ simStats.once('check-submitted'); simStats.pilot('check-submitted'); }
+    showDone(); $('#fin').scrollIntoView({behavior:'smooth'});
+  };
+  $('#copy').onclick = function(){
+    var t = text();
+    if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ $('#msg2').textContent = 'Copied. Paste it into your assignment.'; }, function(){ $('#msg2').textContent = t; });
+    else $('#msg2').textContent = t;
+  };
+  $('#print').onclick = function(){ print(); };
+  if(st.done) showDone();
+})();
+</script>
+<script>if('serviceWorker' in navigator) navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).catch(function(){});</script>
+</body>
+</html>
