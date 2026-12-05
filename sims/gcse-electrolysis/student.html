@@ -267,6 +267,7 @@ select.btn{appearance:auto;padding-right:8px}
 #lab .seg{min-height:40px;padding:0 10px;font-size:13.5px}
 #lab .seg[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
 #lab .small{font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.35}
+#lab .tourwait{font-size:13.5px;font-weight:800;color:#5a4300;background:#fff3c4;border:1px solid #e6c65a;border-radius:10px;padding:6px 9px;margin-bottom:6px}
 #lab .obs{font-size:13.5px;line-height:1.4;background:#f4f7fb;border:1px solid #d5dbe5;border-radius:10px;padding:6px 9px;margin-top:6px}
 #lab .obs b{color:var(--navy)}
 #lab .ok{color:#0f6b2f;font-weight:800} #lab .no{color:#a12020;font-weight:800}
@@ -796,6 +797,7 @@ function markSeen(k, announce=true){
   if(state.seen[k]) return; state.seen[k] = true;
   const S = SOLS[state.sol]; const r = (results[state.sol] ||= {});
   r[k+'Seen'] = OBS[S[k]]; saveAll(); renderLab(STAGES[stageIdx]); renderResults();
+  checkTourWait();
   if(state.seen.neg && state.seen.pos){ window.simStats && simStats.once('test-'+state.sol); if(SOL_ORDER.every(s=>results[s]?.negSeen && results[s]?.posSeen)) window.simStats && simStats.once('challenge-complete'); }
 }
 
@@ -902,6 +904,7 @@ $('#dots').innerHTML = STAGES.map((s,i)=>`<button class="dot" role="tab" aria-la
 $('#dots').addEventListener('click', e=>{ const b=e.target.closest('.dot'); if(b) goStage(+b.dataset.i); });
 function setIons(on){ ionMesh.visible = on; $('#bIons').setAttribute('aria-pressed', on); $('#legend').classList.toggle('on', on); }
 function goStage(i, speak=true){
+  tourWait = null; clearTimeout(autoTimer);
   stageIdx = Math.max(0, Math.min(STAGES.length-1, i));
   const S = STAGES[stageIdx];
   $('#stageNum').textContent = `${stageIdx+1} / ${STAGES.length}`;
@@ -957,11 +960,12 @@ function renderLab(S){
   } else if(S.lab==='write'){
     h = `<div class="lrow"><button class="btn primary" id="openRes">📝 Open the results table</button></div>`;
   }
+  if(h && tourWait) h = `<div class="tourwait" role="status">⏸ Auto tour is waiting. ${waitMsg()}</div>` + h;
   L.innerHTML = h; L.classList.toggle('on', !!h);
   const pw = $('#pwr'); if(pw) pw.onclick = ()=>{ setPower(!state.on); renderLab(S); };
   const pn = $('#pNeg'), pp = $('#pPos');
-  if(pn) pn.onchange = ()=>{ (preds[sol] ||= {}).neg = pn.value; saveAll(); };
-  if(pp) pp.onchange = ()=>{ (preds[sol] ||= {}).pos = pp.value; saveAll(); };
+  if(pn) pn.onchange = ()=>{ (preds[sol] ||= {}).neg = pn.value; saveAll(); checkTourWait(); };
+  if(pp) pp.onchange = ()=>{ (preds[sol] ||= {}).pos = pp.value; saveAll(); checkTourWait(); };
   const tn = $('#tNeg'), tp = $('#tPos');
   if(tn) tn.onclick = ()=>startTest('neg');
   if(tp) tp.onclick = ()=>startTest('pos');
@@ -972,8 +976,10 @@ function renderLab(S){
   const cc = $('#cCheck'); if(cc) cc.onclick = ()=>{
     CHALLENGE.forEach((c,i)=>{ const n = $('#cN'+i).value, p = $('#cP'+i).value; const ok = n===c.neg && p===c.pos;
       $('#cF'+i).innerHTML = (!n || !p) ? 'Choose both products first.' : ok ? `<span class="ok">✓ Correct.</span> ${c.why}` : `<span class="no">✗ Not quite.</span> Use the rules above and try again.`; });
-    say(CHALLENGE.every((c,i)=>$('#cN'+i).value===c.neg && $('#cP'+i).value===c.pos) ? 'Both correct. You used the rules to predict the products.' : 'Not quite. Use the rules and try again.');
-    syncStageH();
+    const allRight = CHALLENGE.every((c,i)=>$('#cN'+i).value===c.neg && $('#cP'+i).value===c.pos);
+    say(allRight ? 'Both correct. You used the rules to predict the products.' : 'Not quite. Use the rules and try again.');
+    if(allRight) chalDone = true;
+    syncStageH(); checkTourWait();
   };
   const orr = $('#openRes'); if(orr) orr.onclick = ()=>openPanel('#pResults');
   syncStageH();
@@ -1084,17 +1090,36 @@ function say(text, onEnd){
   try{ const u = new SpeechSynthesisUtterance(__norm(text)); if(voice) u.voice = voice; u.lang = 'en-GB'; u.rate = 0.95;
     u.onend = u.onerror = ()=>{ speaking = false; onEnd && onEnd(); }; speaking = true; speechSynthesis.speak(u); return true; }catch(e){ speaking = false; return false; }
 }
+
+/* Auto tour waits on the stages where pupils have to do something:
+   the four tests (predict, then test both electrodes) and the rules challenge. */
+let tourWait = null, chalDone = false;
+function needsPupils(S){ return (S.lab==='run' && !(state.seen.neg && state.seen.pos)) || (S.lab==='challenge' && !chalDone); }
+function waitMsg(){
+  const S = tourWait; if(!S) return '';
+  if(S.lab==='challenge') return 'Choose the products for both solutions, then check your predictions.';
+  const pr = preds[state.sol] || {};
+  if(!(pr.neg && pr.pos)) return 'Make your predictions for both electrodes. The power switches on when you have chosen.';
+  return 'Now pick a test and test each electrode. The tour carries on when both are done.';
+}
+function checkTourWait(){
+  const S = tourWait; if(!S || !autoTour || STAGES[stageIdx]!==S) return;
+  if(S.lab==='run'){ const pr = preds[state.sol] || {};
+    if(pr.neg && pr.pos && !state.on && !state.test && !(state.seen.neg && state.seen.pos) && state.t===0){ setPower(true); } }
+  if(!needsPupils(S)){ tourWait = null; renderLab(S); clearTimeout(autoTimer); autoTimer = setTimeout(()=>{ if(autoTour && STAGES[stageIdx]===S) goStage(stageIdx+1); }, 4000); return; }
+  renderLab(S);
+}
 function narrate(S){
   clearTimeout(autoTimer);
   const words = S.text.split(/\s+/).length;
   const readMs = Math.max(6000, words/2.6*1000 + 1500);
-  const next = ()=>{ if(autoTour && stageIdx < STAGES.length-1){ autoTimer = setTimeout(()=>goStage(stageIdx+1), 1500); }
+  const next = ()=>{ if(autoTour && stageIdx < STAGES.length-1){ if(needsPupils(S)){ tourWait = S; renderLab(S); checkTourWait(); return; } autoTimer = setTimeout(()=>goStage(stageIdx+1), 1500); }
     else if(autoTour){ setAuto(false); setTimeout(()=>{ if(!narrating()) say('Tour complete. Now try Test yourself.'); }, 600); } };
   let done = false; const fin = ()=>{ if(done) return; done = true; next(); };
   if(!say(S.text, fin)){ if(autoTour) autoTimer = setTimeout(fin, readMs); return; }
   if(autoTour) autoTimer = setTimeout(()=>{ if(!narrating()) fin(); else { const w = setInterval(()=>{ if(!narrating()){ clearInterval(w); fin(); } }, 400); } }, readMs*2.2);
 }
-function setAuto(on){ autoTour = on; $('#bAuto').setAttribute('aria-pressed', on); if(on) narrate(STAGES[stageIdx]); else clearTimeout(autoTimer); }
+function setAuto(on){ if(!on && tourWait){ tourWait = null; renderLab(STAGES[stageIdx]); } autoTour = on; $('#bAuto').setAttribute('aria-pressed', on); if(on) narrate(STAGES[stageIdx]); else clearTimeout(autoTimer); }
 function startAudio(e){
   if(audioReady) return; audioReady = true; $('#hint').style.display='none';
   if(e && e.target && e.target.closest && e.target.closest('#bSound')){ __primeClip(); return; }
