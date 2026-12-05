@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electrolysis of aqueous solutions – GCSE virtual lab</title>
+<meta name="theme-color" content="#1b2a4a">
+<link rel="icon" href="../../icons/icon-192.png">
+<script src="../../assets/stats.js?v=2"></script>
+<script type="importmap">
+{"imports":{"three":"../../vendor/three/three.module.js","three/addons/":"../../vendor/three/addons/"}}
+</script>
+<style>
+:root{
+  --navy:#1b2a4a; --navy2:#2c3f66; --ink:#1d2433; --muted:#4a5568; --bg:#eef1f5;
+  --panel:#ffffff; --line:#d5dbe5; --accent:#1b2a4a; --deox:#2f5fc4; --ox:#c81e2c; --hi:#ffd23f;
+  --r:14px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
+#app{position:fixed;inset:0}
+#c3d{position:absolute;inset:0;display:block;touch-action:none}
+#labels{position:absolute;inset:0;pointer-events:none;z-index:0}
+button{font:inherit;cursor:pointer}
+.btn{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn:hover{background:#f4f6fa}
+.btn:focus-visible,.dot:focus-visible,input:focus-visible,.opt:focus-visible{outline:3px solid #4f7cff;outline-offset:2px}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn.primary:hover{background:var(--navy2)}
+.btn[aria-pressed="true"]{background:#e3e9f6;border-color:#9fb0d4}
+.btn.icon{padding:0;width:44px}
+/* top bar */
+#top{position:absolute;left:12px;right:12px;top:10px;display:flex;align-items:flex-start;gap:10px;pointer-events:none}
+#titlebox{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:var(--r);padding:8px 14px;pointer-events:auto;box-shadow:0 4px 18px rgba(27,42,74,.08);min-width:0}
+#titlebox h1{margin:0;font-size:19px;line-height:1.2;color:var(--navy);font-weight:800}
+#titlebox .sub{font-size:13px;color:var(--muted);font-weight:600}
+#hubLink{display:inline-block;font-size:13px;font-weight:800;color:var(--navy);text-decoration:none;margin-bottom:2px}
+#hubLink:hover{text-decoration:underline}
+#badge{display:inline-block;margin-left:6px;background:#7a3e00;color:#fff;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:800;vertical-align:middle}
+#topbtns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;pointer-events:auto}
+/* stage panel */
+#stage{position:absolute;left:12px;bottom:84px;width:min(440px,calc(100% - 24px));background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px 12px;box-shadow:0 6px 24px rgba(27,42,74,.10)}
+#stage .row1{display:flex;align-items:center;gap:8px}
+#stageNum{font-size:12px;font-weight:800;color:#fff;background:var(--navy);border-radius:999px;padding:3px 9px;white-space:nowrap}
+#stageName{margin:0;font-size:18px;font-weight:800;color:var(--navy);line-height:1.2}
+#dots{display:flex;gap:4px;margin:9px 0 8px}
+.dot{flex:1;height:10px;min-width:10px;border-radius:5px;border:none;background:#d7deea;padding:0;position:relative}
+.dot::after{content:"";position:absolute;left:0;right:0;top:-17px;bottom:-17px}
+.dot.done{background:#8ea3cc}.dot.on{background:var(--navy)}
+#caption{font-size:15.5px;line-height:1.45;margin:0;color:var(--ink);max-height:30vh;overflow:auto}
+#stageNav{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
+#nextPart{margin-left:auto}
+/* cycle strip */
+#cycle{position:absolute;right:12px;bottom:84px;width:min(380px,calc(100% - 24px));background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;box-shadow:0 6px 24px rgba(27,42,74,.10);font-size:13px}
+#cycle h3{margin:0 0 6px;font-size:14px;color:var(--navy);display:flex;justify-content:space-between;gap:6px}
+#cycle h3 .x{font-weight:600;color:var(--muted)}
+#bar{position:relative;display:flex;height:30px;border-radius:8px;overflow:hidden;border:1px solid #b9c3d6}
+#bar div{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#1d2433;text-align:center;line-height:1.05;padding:0 2px}
+#segA{width:12.5%;background:#f7d9a8}#segV{width:37.5%;background:#f4b3b0}#segD{width:50%;background:#cfe0f6}
+#head{position:absolute;top:-2px;bottom:-2px;width:3px;background:#1b2a4a;left:0;box-shadow:0 0 0 1px #fff}
+#phaseNow{margin:6px 0 4px;font-weight:800;color:var(--navy)}
+.vrow{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-top:1px dashed #e1e6ef}
+.state{font-weight:800;min-width:56px;text-align:right}
+.state.open{color:#0f6b2f}.state.shut{color:#9b1c1c}
+#cycleSmall{display:none}
+/* control bar */
+#ctrl{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:var(--r);padding:8px;box-shadow:0 6px 24px rgba(27,42,74,.10);overflow-x:auto;scrollbar-width:thin}
+#ctrl > *{flex:none}
+#ctrl .sep{width:1px;align-self:stretch;background:var(--line);flex:none}
+.rate{display:flex;align-items:center;gap:8px;flex:none}
+.rate label{font-weight:800;font-size:14px;color:var(--navy)}
+#bpm{width:150px;height:44px;accent-color:var(--navy)}
+#bpmOut{font-size:13px;line-height:1.15;min-width:150px;color:var(--muted)}
+#bpmOut b{color:var(--ink);font-size:14px}
+select.btn{appearance:auto;padding-right:8px}
+/* legend */
+#legend{position:absolute;right:12px;top:78px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.5;box-shadow:0 4px 18px rgba(27,42,74,.08)}
+#legend .sw{display:inline-block;width:14px;height:9px;border-radius:5px;margin-right:6px;vertical-align:middle}
+/* follow panel */
+#follow{position:absolute;left:12px;top:86px;width:240px;max-height:calc(100% - 330px);overflow:auto;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;font-size:13.5px;display:none;box-shadow:0 6px 24px rgba(27,42,74,.10)}
+#follow h3{margin:0 0 4px;font-size:15px;color:var(--navy);display:flex;justify-content:space-between;align-items:center}
+#follow ol{margin:4px 0 0;padding-left:22px}
+#follow li{padding:1px 2px;border-radius:5px}
+#follow li.now{background:var(--hi);font-weight:800}
+#follow li.past{color:#5b6475}
+#nowIn{font-weight:800;margin:2px 0 4px}
+#nextStop{display:none;font-size:12.5px}
+/* labels */
+.lbl{background:rgba(255,255,255,.93);color:var(--ink);border:1px solid #b7c2d6;border-radius:8px;padding:2px 7px;font-size:12.5px;font-weight:800;white-space:nowrap;transform:translateY(-12px);box-shadow:0 2px 6px rgba(0,0,0,.08);display:none}
+.lbl.show{display:block}
+.lbl.hl{border:2px solid #b8860b;background:#fff7d6}
+.lbl small{display:block;font-weight:600;color:var(--muted);font-size:11px}
+.lbl.deox{border-left:5px solid var(--deox)} .lbl.ox{border-left:5px solid var(--ox)}
+.orient{font-size:12px;font-weight:800;color:#5a4300;background:#fff3c4;border:1px solid #e6c65a;border-radius:8px;padding:2px 8px;white-space:nowrap}
+#tip{position:absolute;pointer-events:none;background:#1b2a4a;color:#fff;border-radius:10px;padding:8px 10px;font-size:13.5px;max-width:280px;display:none;z-index:30;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+#tip b{display:block;font-size:14.5px}
+/* panels */
+.backdrop{position:absolute;inset:0;background:rgba(20,28,45,.28);display:none;z-index:40}
+.panel{position:absolute;z-index:41;right:12px;top:12px;bottom:12px;width:min(480px,calc(100% - 24px));background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden}
+.panel.open,.backdrop.open{display:flex}
+.panel header{display:flex;align-items:center;gap:8px;padding:12px 12px 10px 16px;border-bottom:1px solid var(--line)}
+.panel header h2{margin:0;font-size:19px;color:var(--navy);flex:1}
+.panel .body{padding:12px 16px 18px;overflow:auto;font-size:15px;line-height:1.5}
+.panel h3{font-size:16px;color:var(--navy);margin:16px 0 6px}
+.panel ul,.panel ol{padding-left:20px;margin:4px 0}
+.panel li{margin:4px 0}
+.mc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.mc div{border-radius:10px;padding:8px 10px;font-size:14px}
+.mc .wrong{background:#fde8e8;border:1px solid #f2b8b8}
+.mc .right{background:#e6f6ea;border:1px solid #a9dcb6}
+.spec{background:#f3f6fb;border-left:4px solid var(--navy);padding:8px 12px;border-radius:6px;font-size:14.5px}
+.qcard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+.qcard p{margin:0 0 8px;font-weight:700}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:8px 12px;border:1px solid #c5cedd;border-radius:10px;background:#fff;font-size:14.5px}
+.opt.correct{background:#e6f6ea;border-color:#3c9a5a}
+.opt.incorrect{background:#fde8e8;border-color:#c24141}
+.fb{font-size:14px;margin:4px 0 6px;display:none}
+.fb.show{display:block}
+.showme{min-height:40px}
+#score{font-weight:800;color:var(--navy)}
+#help kbd{display:inline-block;border:1px solid #b9c3d6;border-bottom-width:2px;border-radius:5px;padding:0 6px;font-size:13px;background:#f7f9fc;min-width:24px;text-align:center}
+#helpPop{position:absolute;z-index:41;right:12px;top:70px;width:min(330px,calc(100% - 24px));background:#fff;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.25);display:none;padding:10px 14px 14px;font-size:14px}
+#helpPop.open{display:block}
+#helpPop table{border-collapse:collapse;width:100%}
+#helpPop td{padding:4px 2px;vertical-align:top}
+#helpPop header{display:flex;align-items:center;justify-content:space-between}
+#helpPop h2{font-size:17px;margin:0;color:var(--navy)}
+/* sound hint */
+#hint{position:absolute;left:50%;top:84px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:999px;padding:10px 18px;font-weight:800;font-size:15px;z-index:20;box-shadow:0 6px 18px rgba(0,0,0,.2);text-align:center;max-width:calc(100% - 24px)}
+#loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--navy);font-size:18px;background:var(--bg);z-index:60}
+.note{font-size:12.5px;color:var(--muted)}
+.tn h3{border-top:1px solid var(--line);padding-top:12px}
+.tn .q{font-weight:700}
+.tn .a{margin:0 0 8px 0;color:#24442c}
+/* compact (phones) */
+@media (max-width:760px), (max-height:500px){
+  #titlebox h1{font-size:16px}
+  #titlebox .sub{font-size:11.5px}
+  #topbtns{gap:6px}
+  #topbtns .btn{padding:0 10px;font-size:14px}
+  #topbtns .txt{display:none}
+  #cycle{display:none}
+  #cycleSmall{display:block;margin-top:6px;font-size:12.5px;line-height:1.35}
+  #legend{font-size:12px;padding:4px 8px;line-height:1.4}
+  #legend .note{display:none}
+  #nextPart{display:none}
+  #stageNav{margin-top:8px}
+  #ctrl{bottom:8px;left:8px;right:8px;padding:6px;gap:6px}
+  #bpm{width:110px}
+  #bpmOut{min-width:112px;font-size:11.5px}
+  #stageName{font-size:16px}
+}
+@media (max-width:760px) and (orientation:portrait){
+  #topbtns{max-width:110px}
+  #legend{top:auto;right:auto;left:8px;bottom:calc(76px + var(--stageH,200px) + 6px)}
+  #stage{left:8px;width:calc(100% - 16px);bottom:76px;padding:9px 12px}
+  #dots{margin:7px 0 6px}
+  #caption{font-size:14px;max-height:17vh;line-height:1.4}
+  .panel{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:84%}
+  #follow{top:auto;left:8px;right:8px;bottom:calc(76px + var(--stageH,200px) + 6px);width:auto;max-height:none;font-size:12.5px;padding:6px 10px}
+  #follow ol,#follow .note{display:none}
+  #nextStop{display:block}
+  #follow h3{font-size:13.5px}
+}
+@media (max-height:500px) and (orientation:landscape){
+  #top{top:6px;left:8px;right:8px}
+  #titlebox{padding:4px 10px}
+  #titlebox .sub{display:none}
+  #hubLink{display:inline-block!important;margin:0 8px 0 0!important;vertical-align:middle}
+  #titlebox h1{display:inline-block;vertical-align:middle}
+  #stage{left:8px;top:52px;bottom:64px;width:300px;overflow:auto;padding:8px 10px}
+  #caption{max-height:none;font-size:13.5px}
+  #legend{top:58px;right:8px}
+  #follow{top:112px;right:8px;left:auto;width:190px;max-height:calc(100% - 184px);font-size:12.5px}
+  #ctrl{bottom:6px}
+  .panel{left:auto;right:8px;top:8px;bottom:8px;max-height:none;width:min(440px,calc(100% - 16px))}
+  #hint{top:auto!important;bottom:70px;left:auto;right:12px;transform:none;max-width:min(420px,calc(100% - 340px))}
+}
+/* the canvas must fill the screen in CSS pixels, or high-DPI phones only show its top-left quarter */
+#c3d{width:100%!important;height:100%!important}
+#bMin{margin-left:auto;width:36px;min-width:36px;min-height:36px;font-size:16px}
+#stage.min #dots,#stage.min #caption,#stage.min #cycleSmall{display:none!important}
+#stage.min #stageNav{margin-top:6px}
+@media (max-width:760px) and (orientation:portrait){
+  #top{top:6px;left:6px;right:6px;gap:6px}
+  #titlebox{padding:5px 10px}
+  #titlebox .sub{display:none}
+  #titlebox h1{font-size:15px}
+  #hubLink{font-size:12px}
+  #topbtns{max-width:none;flex-wrap:nowrap;gap:4px}
+  #topbtns .btn{width:40px;min-width:40px;min-height:40px;padding:0}
+  #legend{top:58px;bottom:auto;left:6px;right:auto;display:flex;gap:8px;font-size:10.5px;white-space:nowrap;padding:2px 8px;line-height:1.5}
+  #legend b{font-weight:700}
+  #stage{left:6px;width:calc(100% - 12px);bottom:62px;padding:8px 10px}
+  #stageName{font-size:15px}
+  #dots{margin:6px 0 5px}
+  #caption{font-size:13.5px;max-height:4.3em;line-height:1.4}
+  #cycleSmall{font-size:11.5px;margin-top:4px}
+  #stageNav{gap:6px;margin-top:6px}
+  #stageNav .btn{min-height:38px;font-size:14px;padding:0 10px}
+  #ctrl{bottom:6px;left:6px;right:6px;padding:4px;gap:6px}
+  #ctrl .btn{min-height:40px;font-size:14px}
+  #bpm{width:96px}
+  #bpmOut{min-width:56px}
+  #bpmOut .d{display:none}
+  .rate label{font-size:13px}
+  #hint{top:86px;bottom:auto;font-size:12.5px;padding:6px 12px;max-width:calc(100% - 24px)}
+  #follow{bottom:calc(62px + var(--stageH,200px) + 6px)}
+}
+@media (max-height:500px) and (orientation:landscape){
+  #stage{width:270px;bottom:70px!important}
+  #stageName{font-size:15px}
+  #caption{font-size:13px!important}
+  #hint{bottom:74px!important;font-size:12.5px;padding:6px 12px;max-width:min(320px,calc(100% - 300px))!important}
+  #bpmOut .d{display:none}
+  #bpmOut{min-width:56px}
+}
+@media (prefers-reduced-motion:reduce){ *{scroll-behavior:auto} }
+/* GCSE: part tag, lab controls, compare panel */
+#partTag{font-size:11.5px;font-weight:800;color:#5a4300;background:#fff3c4;border:1px solid #e6c65a;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.dot.gap{margin-left:8px}
+#lab{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed #d5dbe5}
+#lab.on{display:block}
+#lab .lrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#lab .lrow + .lrow{margin-top:6px}
+#lab label{font-weight:800;font-size:13.5px;color:var(--navy)}
+#lab input[type=range]{flex:1;min-width:120px;height:40px;accent-color:#b8860b}
+#lab .seg{min-height:40px;padding:0 10px;font-size:13.5px}
+#lab .seg[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+#lab .small{font-size:12px;color:var(--muted);font-weight:700}
+.meter{flex:1;min-width:120px}
+.meter .mbar{height:12px;border-radius:6px;background:#e3e7ef;overflow:hidden;border:1px solid #c5cedd}
+.meter .mfill{height:100%;background:#c81e2c;width:100%;transition:width .2s}
+.meter .mtxt{font-size:12.5px;font-weight:800;margin-top:2px;color:var(--ink)}
+.steps{display:flex;gap:4px;flex-wrap:wrap}
+.steps span{font-size:12px;font-weight:800;border-radius:999px;padding:3px 8px;background:#eef1f6;color:#4a5568;border:1px solid #d5dbe5}
+.steps span.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cmp{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+.cmp h3{margin:0 0 2px!important;border:0!important;padding:0!important}
+.cmp .kind{font-size:12.5px;font-weight:800;color:var(--muted);margin:0 0 6px}
+.cmp .pm{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cmp .pm div{border-radius:10px;padding:6px 10px;font-size:14px}
+.cmp .pm .plus{background:#e6f6ea;border:1px solid #a9dcb6}
+.cmp .pm .minus{background:#fde8e8;border:1px solid #f2b8b8}
+.cmp .pm ul{padding-left:18px;margin:2px 0}
+@media (max-width:560px){ .cmp .pm{grid-template-columns:1fr} }
+.lbl.lab{border-left:5px solid #b8860b}
+@media (max-width:760px) and (orientation:portrait){
+  #lab{margin-top:6px;padding-top:6px}
+  #lab .seg{min-height:36px;font-size:12.5px;padding:0 8px}
+  #lab input[type=range]{height:34px}
+}
+@media (max-width:760px) and (orientation:portrait){ #bCompare{display:none} #titlebox h1{font-size:13.5px!important;line-height:1.2} #legend{top:72px!important} }
+@media (max-height:500px) and (orientation:landscape){
+  #lab .seg{min-height:34px;font-size:12.5px;padding:0 8px}
+}
+
+/* electrolysis lab additions */
+#partTag{font-size:11.5px;font-weight:800;color:#5a4300;background:#fff3c4;border:1px solid #e6c65a;border-radius:999px;padding:2px 8px;white-space:nowrap}
+#lab{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed #d5dbe5}
+#lab.on{display:block}
+#lab .lrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#lab .lrow + .lrow, #lab .lrow + .small, #lab .small + .lrow{margin-top:6px}
+#lab label, #lab .lt{font-weight:800;font-size:13.5px;color:var(--navy)}
+#lab select{min-height:40px;border:1px solid #b7c2d6;border-radius:10px;padding:0 8px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+#lab .seg{min-height:40px;padding:0 10px;font-size:13.5px}
+#lab .seg[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+#lab .small{font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.35}
+#lab .obs{font-size:13.5px;line-height:1.4;background:#f4f7fb;border:1px solid #d5dbe5;border-radius:10px;padding:6px 9px;margin-top:6px}
+#lab .obs b{color:var(--navy)}
+#lab .ok{color:#0f6b2f;font-weight:800} #lab .no{color:#a12020;font-weight:800}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;border:1px solid #d5dbe5;border-radius:999px;padding:2px 8px;background:#fff}
+.chip i{display:inline-block;width:11px;height:11px;border-radius:50%}
+#legend{display:none}
+#legend.on{display:block}
+#res table{width:100%;border-collapse:collapse;font-size:14px}
+#res th,#res td{border:1px solid #c5cedd;padding:6px;vertical-align:top;text-align:left}
+#res td select{min-width:112px}
+#res th{background:#eef1f6;color:var(--navy)}
+#res td select{width:100%;min-height:36px;border:1px solid #b7c2d6;border-radius:8px;font:inherit;font-size:13.5px}
+#res td .seen{font-size:13px;color:var(--ink)}
+#res td .wait{font-size:12.5px;color:var(--muted);font-style:italic}
+#res td.right{background:#e6f6ea} #res td.wrong{background:#fde8e8}
+#res textarea{width:100%;min-height:120px;border:1px solid #b7c2d6;border-radius:10px;padding:8px;font:inherit;font-size:14.5px}
+#res .gap select{min-height:34px;border:1px solid #b7c2d6;border-radius:8px;font:inherit;font-size:14px;margin:0 2px}
+#res .gap p{line-height:2}
+#res .resbtns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+@media (max-width:560px){ #res table, #res thead, #res tbody, #res tr, #res th, #res td{display:block;width:auto} #res thead{display:none} #res tr{border:1px solid #c5cedd;border-radius:10px;margin:0 0 10px;padding:6px} #res td{border:0;padding:4px 2px} #res td::before{content:attr(data-h);display:block;font-size:12px;font-weight:800;color:var(--muted)} }
+@media (max-width:760px) and (orientation:portrait){
+  #lab{margin-top:6px;padding-top:6px}
+  #lab .seg,#lab select{min-height:36px;font-size:12.5px;padding:0 8px}
+  #titlebox h1{font-size:13.5px!important;line-height:1.2}
+}
+@media (max-height:500px) and (orientation:landscape){
+  #lab .seg,#lab select{min-height:34px;font-size:12.5px;padding:0 8px}
+}
+@media (min-width:761px) and (max-width:1100px){ #legend{top:132px!important} }
+@media print{
+  body *{visibility:hidden!important}
+  #pResults, #pResults *{visibility:visible!important}
+  #pResults{position:absolute!important;inset:0 auto auto 0!important;width:100%!important;max-width:none!important;height:auto!important;transform:none!important;box-shadow:none!important;border:0!important;overflow:visible!important}
+  #pResults .body{overflow:visible!important;max-height:none!important}
+  #pResults header button, #res .resbtns{display:none!important}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="c3d" aria-label="3D virtual lab: an electrolysis cell with two graphite electrodes, test tubes and a power pack. Use the stage controls below to carry out the practical."></canvas>
+  <div id="labels"></div>
+
+  <div id="top">
+    <div id="titlebox">
+      <a id="hubLink" href="../../index.html">← Hub</a>
+      <h1>Electrolysis of aqueous solutions <span id="badge" hidden>Teacher version</span></h1>
+      <div class="sub">GCSE Chemistry and Combined Science (AQA) · Required practical · 4.4.3.4 / 5.4.3.4</div>
+    </div>
+    <div id="topbtns">
+      <button class="btn" id="bLearn" aria-haspopup="dialog">🎯 <span class="txt">What you'll learn</span></button>
+      <button class="btn" id="bResults" aria-haspopup="dialog">📝 <span class="txt">Results</span></button>
+      <button class="btn" id="bQuiz" aria-haspopup="dialog">✅ <span class="txt">Test yourself</span></button>
+      <button class="btn" id="bTeacher" aria-haspopup="dialog" hidden>📋 <span class="txt">Teacher notes</span></button>
+      <button class="btn icon" id="bSound" aria-pressed="true" title="Sound on/off">🔊</button>
+      <button class="btn icon" id="bHelp" aria-haspopup="dialog" title="Keyboard shortcuts and help">?</button>
+    </div>
+  </div>
+
+  <div id="legend" aria-label="Ion key"></div>
+
+  <section id="stage" aria-live="polite">
+    <div class="row1"><span id="stageNum">1 / 10</span><span id="partTag">Plan</span><button class="btn icon" id="bMin" aria-expanded="true" title="Hide or show the text" aria-label="Hide the text">▾</button></div>
+    <h2 id="stageName" style="margin-top:6px">–</h2>
+    <div id="dots" role="tablist" aria-label="Stages"></div>
+    <p id="caption"></p>
+    <div id="lab" aria-label="Things to do"></div>
+    <div id="stageNav">
+      <button class="btn" id="bPrev" title="Previous stage (←)">◀ Back</button>
+      <button class="btn primary" id="bNext" title="Next stage (→)">Next ▶</button>
+      <button class="btn" id="bAuto" aria-pressed="false" title="Play the guided tour automatically">Auto tour</button>
+    </div>
+  </section>
+
+  <div id="ctrl" role="toolbar" aria-label="Simulation controls">
+    <button class="btn icon" id="bPlay" title="Pause / play (Space)" aria-label="Pause">⏸</button>
+    <div class="rate">
+      <label for="spd">Speed</label>
+      <input type="range" id="spd" min="0.25" max="4" step="0.25" value="1" aria-describedby="spdOut">
+      <div id="spdOut"></div>
+    </div>
+    <span class="sep"></span>
+    <select class="btn" id="cam" aria-label="Camera view">
+      <option value="overview">View: Whole bench</option>
+      <option value="cell">View: Electrolysis cell</option>
+      <option value="neg">View: Negative electrode</option>
+      <option value="pos">View: Positive electrode</option>
+    </select>
+    <button class="btn" id="bLabels" aria-pressed="false">Labels</button>
+    <button class="btn" id="bIons" aria-pressed="false">Show ions</button>
+    <button class="btn" id="bReset">Reset cell</button>
+  </div>
+
+  <div id="tip" role="tooltip"></div>
+  <div id="hint">🔊 Sound is on – tap anywhere to start the narration</div>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <aside class="panel" id="pLearn" role="dialog" aria-modal="true" aria-labelledby="hLearn">
+    <header><h2 id="hLearn">What you'll learn</h2><button class="btn icon" data-close aria-label="Close">✕</button></header>
+    <div class="body" id="learnBody"></div>
+  </aside>
+  <aside class="panel" id="pResults" role="dialog" aria-modal="true" aria-labelledby="hResults">
+    <header><h2 id="hResults">Results and conclusion</h2><button class="btn icon" data-close aria-label="Close">✕</button></header>
+    <div class="body" id="res"></div>
+  </aside>
+  <aside class="panel" id="pQuiz" role="dialog" aria-modal="true" aria-labelledby="hQuiz">
+    <header><h2 id="hQuiz">Test yourself</h2><span id="score"></span><button class="btn icon" data-close aria-label="Close">✕</button></header>
+    <div class="body" id="quizBody"></div>
+  </aside>
+  <aside class="panel" id="pTeacher" role="dialog" aria-modal="true" aria-labelledby="hTeacher">
+    <header><h2 id="hTeacher">Teacher notes</h2><button class="btn icon" data-close aria-label="Close">✕</button></header>
+    <div class="body tn" id="teacherBody"></div>
+  </aside>
+  <div id="helpPop" role="dialog" aria-labelledby="hHelp">
+    <header><h2 id="hHelp">Controls</h2><button class="btn icon" data-close aria-label="Close">✕</button></header>
+    <table>
+      <tr><td><kbd>Space</kbd></td><td>Pause or play</td></tr>
+      <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Previous or next stage</td></tr>
+      <tr><td><kbd>1</kbd>–<kbd>4</kbd></td><td>Whole bench, cell, negative electrode, positive electrode</td></tr>
+      <tr><td><kbd>L</kbd></td><td>Show all labels</td></tr>
+      <tr><td><kbd>I</kbd></td><td>Show or hide the ions</td></tr>
+      <tr><td><kbd>R</kbd></td><td>Open the results table</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Close a panel</td></tr>
+    </table>
+    <p class="note">Drag to turn the bench. Pinch or scroll to zoom. Right-drag or two fingers to move. Tap a piece of equipment to see what it does.</p>
+  </div>
+  <div id="loading">Setting up the lab…</div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+const EDITION = 'student'; // 'student' or 'teacher'
+const TEACHER = EDITION === 'teacher';
+
+/* ---------------------------------------------------------------- content */
+// Products follow the AQA rules for electrolysis of aqueous solutions with inert electrodes.
+const SOLS = {
+  cucl2: {name:'Copper chloride solution', short:'copper chloride', color:0x58b4c8, tint:0.5, fade:true,
+    ions:['cu','cl','h','oh'], neg:'copper', pos:'chlorine', posIon:'chloride', negIon:'copper'},
+  nacl:  {name:'Sodium chloride solution', short:'sodium chloride', color:0x8cb6e2, tint:0.42, fade:false,
+    ions:['na','cl','h','oh'], neg:'hydrogen', pos:'chlorine', posIon:'chloride', negIon:'sodium'},
+  cuso4: {name:'Copper sulfate solution', short:'copper sulfate', color:0x2f86d6, tint:0.55, fade:true,
+    ions:['cu','so4','h','oh'], neg:'copper', pos:'oxygen', posIon:'sulfate', negIon:'copper'},
+  na2so4:{name:'Sodium sulfate solution', short:'sodium sulfate', color:0x8cb6e2, tint:0.42, fade:false,
+    ions:['na','so4','h','oh'], neg:'hydrogen', pos:'oxygen', posIon:'sulfate', negIon:'sodium'}
+};
+const SOL_ORDER = ['cucl2','nacl','cuso4','na2so4'];
+const PRODUCTS = ['copper','sodium','hydrogen','oxygen','chlorine'];
+const CAP = s => s.charAt(0).toUpperCase() + s.slice(1);
+// what pupils see for each product
+const OBS = {
+  copper:  'A pink-brown solid coats the electrode.',
+  hydrogen:'Bubbles of colourless gas. A burning splint gives a squeaky pop.',
+  oxygen:  'Bubbles of colourless gas. A glowing splint relights.',
+  chlorine:'Bubbles of gas. Damp litmus paper is bleached white.'
+};
+const GAS_TEST = {hydrogen:'burn', oxygen:'glow', chlorine:'litmus'};
+const TOOLS = {burn:'Burning splint', glow:'Glowing splint', litmus:'Damp litmus paper'};
+const ION = {
+  cu: {txt:'Cu²⁺', name:'copper ion', q:+1, color:0xd9772b},
+  na: {txt:'Na⁺',  name:'sodium ion', q:+1, color:0x8e5bd6},
+  h:  {txt:'H⁺',   name:'hydrogen ion (from water)', q:+1, color:0xf5f5f5},
+  cl: {txt:'Cl⁻',  name:'chloride ion', q:-1, color:0x3fae49},
+  so4:{txt:'SO₄²⁻', name:'sulfate ion', q:-1, color:0xe8c330},
+  oh: {txt:'OH⁻',  name:'hydroxide ion (from water)', q:-1, color:0xe2557a}
+};
+
+const PARTS = {
+  neg:  {name:'Negative electrode (cathode)', job:'A graphite rod joined to the negative terminal. Positive ions move towards it.', at:[-1.45,1.5,0.45]},
+  pos:  {name:'Positive electrode (anode)', job:'A graphite rod joined to the positive terminal. Negative ions move towards it.', at:[1.45,1.5,0.45]},
+  sol:  {name:'Electrolyte', job:'The salt solution. Its ions are free to move, so it conducts electricity.', at:[1.55,0.75,1.2]},
+  cell: {name:'Electrolysis cell', job:'Holds the electrolyte. The graphite electrodes come up through the base.', at:[-1.7,0.35,1.2]},
+  tubeN:{name:'Test tube (negative side)', job:'Starts full of solution, upside down over the electrode. Any gas made there collects at the top.', at:[-0.75,3.75,0.3]},
+  tubeP:{name:'Test tube (positive side)', job:'Starts full of solution, upside down over the electrode. Any gas made there collects at the top.', at:[0.75,3.75,0.3]},
+  pack: {name:'Power pack', job:'Gives a low-voltage direct current (DC).', at:[4.2,1.35,0.4]},
+  wire: {name:'Leads', job:'Join each electrode to a terminal of the power pack. Electrons flow in the leads; ions move in the solution.', at:[2.4,0.25,1.0]},
+  stand:{name:'Clamp stand', job:'Holds the test tubes in place.', at:[0,4.8,-2.4]},
+  cu:   {name:'Copper', job:'Pink-brown copper metal forming on the negative electrode.', at:[-1.25,0.9,0.4]}
+};
+
+const STAGES = [
+  {name:'Aim and hypothesis', part:'Plan', cam:'overview', hl:[], sol:'cucl2',
+   text:"The aim is to investigate what happens when aqueous solutions are electrolysed using inert electrodes. You will electrolyse four salt solutions. Before each one, predict what forms at each electrode. That prediction is your hypothesis, and your results will test it."},
+  {name:'Equipment and safety', part:'Plan', cam:'overview', hl:['cell','neg','pos','tubeN','tubeP','pack'], sol:'cucl2',
+   text:"The electrolysis cell holds the salt solution. Two graphite rods are the electrodes. Graphite is inert, so it does not react. An upside-down test tube full of solution sits over each electrode to collect any gas. The power pack gives a low-voltage direct current. Wear eye protection. Chlorine is toxic, so keep the room well ventilated, do not breathe the gas in, and switch off as soon as you have tested it."},
+  {name:'How the ions move', part:'Plan', cam:'cell', hl:['neg','pos'], sol:'cucl2', ions:true, lab:'ions',
+   text:"In a solution the ions are free to move. When the power is on, positive ions move to the negative electrode, called the cathode. Negative ions move to the positive electrode, called the anode. Water also gives a small number of hydrogen ions and hydroxide ions. Switch the power on and watch the ions."},
+  {name:'Test 1: copper chloride', part:'Test', cam:'cell', hl:[], sol:'cucl2', lab:'run',
+   text:"Copper chloride solution contains copper ions and chloride ions. Predict what will form at each electrode, then switch on. Look closely at the negative electrode, and test the gas that collects at the positive electrode."},
+  {name:'Test 2: sodium chloride', part:'Test', cam:'cell', hl:[], sol:'nacl', lab:'run',
+   text:"Sodium chloride solution contains sodium ions and chloride ions. Predict, switch on, then test the gas that collects at each electrode."},
+  {name:'Test 3: copper sulfate', part:'Test', cam:'cell', hl:[], sol:'cuso4', lab:'run',
+   text:"Copper sulfate solution contains copper ions and sulfate ions. Predict, switch on, then look closely at the negative electrode and test the gas at the positive electrode."},
+  {name:'Test 4: sodium sulfate', part:'Test', cam:'cell', hl:[], sol:'na2so4', lab:'run',
+   text:"Sodium sulfate solution contains sodium ions and sulfate ions. Predict, switch on, then test the gas at each electrode. Compare how much gas collects in each tube."},
+  {name:'Where do hydrogen and oxygen come from?', part:'Explain', cam:'cell', hl:['neg','pos'], sol:'nacl', ions:true, lab:'why',
+   text:"In the solution, water molecules break down, producing hydrogen ions and hydroxide ions. At the negative electrode, sodium is more reactive than hydrogen, so hydrogen is produced, not sodium. Copper is less reactive than hydrogen, so copper is produced. At the positive electrode, chloride ions give chlorine. Sulfate ions are not discharged, so oxygen is produced from the hydroxide ions instead."},
+  {name:'The rules', part:'Explain', cam:'cell', hl:[], sol:'cuso4', lab:'challenge',
+   text:"Here are the rules. At the negative electrode, hydrogen is produced if the metal is more reactive than hydrogen. If it is less reactive, the metal is produced. At the positive electrode, oxygen is produced unless the solution contains halide ions, when the halogen is produced. Use the rules to predict the products for two new solutions."},
+  {name:'Results and conclusion', part:'Write up', cam:'overview', hl:[], sol:'cucl2', lab:'write',
+   text:"Open your results table and choose the product at each electrode, then check it. Finish with a conclusion. Say whether your hypotheses were right, and use the rules to explain your results."}
+];
+
+const OUTCOMES = [
+  "Set up an electrolysis cell with inert electrodes and collect the gases made at each electrode.",
+  "Test for hydrogen, oxygen and chlorine, and describe what you see.",
+  "Describe how positive ions move to the negative electrode and negative ions move to the positive electrode.",
+  "Use the rules to predict the products at each electrode for an aqueous salt solution, and explain them using the reactivity of the metal and the ions from water.",
+  "Make a hypothesis, record your results in a table and write a conclusion."
+];
+const MISCON = [
+  ["Sodium forms at the negative electrode when sodium chloride solution is electrolysed.","Sodium is more reactive than hydrogen, so hydrogen is produced at the negative electrode instead."],
+  ["The positive electrode is the cathode.","The positive electrode is the anode. The negative electrode is the cathode."],
+  ["Electrons flow through the solution.","Ions move through the solution. Electrons flow in the wires and electrodes."],
+  ["Inert electrodes take part in the reaction.","Inert electrodes, such as graphite, do not react. They only carry the current into the solution."],
+  ["The oxygen comes from the sulfate ions.","Sulfate ions are not discharged. The oxygen comes from hydroxide ions produced when water molecules break down."],
+  ["Every gas is tested with a lighted splint.","Each gas has its own test: a burning splint for hydrogen, a glowing splint for oxygen and damp litmus paper for chlorine."]
+];
+const SPEC = {
+  neg:"At the negative electrode (cathode), hydrogen is produced if the metal is more reactive than hydrogen.",
+  pos:"At the positive electrode (anode), oxygen is produced unless the solution contains halide ions when the halogen is produced.",
+  why:"This happens because in the aqueous solution water molecules break down producing hydrogen ions and hydroxide ions that are discharged.",
+  rp:"investigate what happens when aqueous solutions are electrolysed using inert electrodes. This should be an investigation involving developing a hypothesis.",
+  h2:"The test for hydrogen uses a burning splint held at the open end of a test tube of the gas.",
+  o2:"The test for oxygen uses a glowing splint inserted into a test tube of the gas.",
+  cl2:"The test for chlorine uses litmus paper."
+};
+const QUIZ = [
+  {q:"Why are graphite electrodes used in this practical?", o:["They react with the ions","They are inert, so they do not react","They make the gases colourless","They speed up the current"], a:1, stage:1,
+   why:"Graphite is inert. It carries the current into the solution without reacting, so it does not change the products."},
+  {q:"Which gas relights a glowing splint?", o:["Hydrogen","Chlorine","Oxygen","Carbon dioxide"], a:2, stage:5,
+   why:"Oxygen relights a glowing splint."},
+  {q:"What is the test for chlorine?", o:["A burning splint gives a squeaky pop","Damp litmus paper is bleached white","A glowing splint relights","Limewater turns milky"], a:1, stage:3,
+   why:"Chlorine bleaches damp litmus paper and turns it white."},
+  {q:"Copper chloride solution is electrolysed. What forms at the negative electrode?", o:["Hydrogen","Chlorine","Copper","Oxygen"], a:2, stage:3,
+   why:"Copper is less reactive than hydrogen, so copper is produced at the negative electrode."},
+  {q:"Sodium chloride solution is electrolysed. What forms at the negative electrode?", o:["Sodium","Hydrogen","Chlorine","Oxygen"], a:1, stage:4,
+   why:"Sodium is more reactive than hydrogen, so hydrogen is produced at the negative electrode."},
+  {q:"Copper sulfate solution is electrolysed. What forms at the positive electrode?", o:["Oxygen","Sulfur","Copper","Hydrogen"], a:0, stage:5,
+   why:"The solution has no halide ions, so oxygen is produced at the positive electrode."},
+  {q:"Potassium bromide solution is electrolysed. What forms at each electrode?", o:["Potassium and bromine","Hydrogen and oxygen","Hydrogen and bromine","Potassium and oxygen"], a:2, stage:8,
+   why:"Potassium is more reactive than hydrogen, so hydrogen forms at the negative electrode. Bromide is a halide ion, so bromine forms at the positive electrode."},
+  {q:"Where do the hydrogen ions in the solution come from?", o:["The graphite electrodes","Water molecules breaking down","The power pack","The metal ions"], a:1, stage:7,
+   why:"In the aqueous solution, water molecules break down, producing hydrogen ions and hydroxide ions."},
+  {q:"Which way do the positive ions move when the power is on?", o:["To the positive electrode","To the negative electrode","Up into the test tubes","They do not move"], a:1, stage:2,
+   why:"Positive ions are attracted to the negative electrode, the cathode."}
+];
+const CHALLENGE = [
+  {name:'Potassium bromide solution', neg:'hydrogen', pos:'bromine', opts:['potassium','hydrogen','bromine','oxygen'],
+   why:'Potassium is more reactive than hydrogen, so hydrogen forms at the negative electrode. Bromide is a halide ion, so bromine forms at the positive electrode.'},
+  {name:'Silver nitrate solution', neg:'silver', pos:'oxygen', opts:['silver','hydrogen','nitrogen','oxygen'],
+   why:'Silver is less reactive than hydrogen, so silver forms at the negative electrode. Nitrate is not a halide ion, so oxygen forms at the positive electrode.'}
+];
+
+/* ---------------------------------------------------------------- helpers */
+const $ = s => document.querySelector(s);
+const qs = new URLSearchParams(location.search);
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let rngSeed = 7654321;
+const rnd = () => { rngSeed = (rngSeed * 1664525 + 1013904223) >>> 0; return rngSeed / 4294967296; };
+const smooth = (a,b,x)=>{ const t=Math.min(1,Math.max(0,(x-a)/(b-a))); return t*t*(3-2*t); };
+const V = (a)=>new THREE.Vector3(a[0],a[1],a[2]);
+const store = { get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }, set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+
+/* ---------------------------------------------------------------- renderer */
+const canvas = $('#c3d');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false});
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xeef1f5);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
+camera.position.set(0,4,14);
+const labelRenderer = new CSS2DRenderer({element: $('#labels')});
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.minDistance = 2.5; controls.maxDistance = 30;
+controls.maxPolarAngle = Math.PI*0.48;
+controls.target.set(0,1.6,0);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0xc9cfdc, 1.3));
+const sun = new THREE.DirectionalLight(0xffffff, 1.8);
+sun.position.set(5,10,7); sun.castShadow = true;
+sun.shadow.mapSize.set(2048,2048); sun.shadow.radius = 5; sun.shadow.bias = -0.0005;
+Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-4,near:1,far:30});
+scene.add(sun);
+const fill = new THREE.DirectionalLight(0xfff1e6, 0.55); fill.position.set(-6,3,6); scene.add(fill);
+
+/* ---------------------------------------------------------------- the bench and equipment */
+const pick = [];
+const P = (m, part)=>{ m.userData.part = part; pick.push(m); return m; };
+const glassMat = new THREE.MeshStandardMaterial({color:0xe4f0ff, roughness:0.05, metalness:0, transparent:true, opacity:0.16, depthWrite:false, side:THREE.DoubleSide});
+const plasticMat = new THREE.MeshStandardMaterial({color:0xf4f8ff, roughness:0.15, transparent:true, opacity:0.13, depthWrite:false, side:THREE.DoubleSide});
+const graphiteMat = new THREE.MeshStandardMaterial({color:0x2a2b30, roughness:0.75, metalness:0.15, emissive:0x000000});
+const solMat = new THREE.MeshStandardMaterial({color:0x58b4c8, roughness:0.2, transparent:true, opacity:0.45, depthWrite:false});
+const tubeLiqMat = solMat.clone();
+const copperMat = new THREE.MeshStandardMaterial({color:0xb5653c, roughness:0.55, metalness:0.35, transparent:true, opacity:0});
+const gasMats = {neg: new THREE.MeshStandardMaterial({color:0xffffff, roughness:0.1, transparent:true, opacity:0.0, depthWrite:false}),
+                 pos: new THREE.MeshStandardMaterial({color:0xffffff, roughness:0.1, transparent:true, opacity:0.0, depthWrite:false})};
+const CELL_R = 2.0, CELL_H = 1.95, SOL_TOP = 1.65, TUBE_R = 0.34, MOUTH_Y = 0.28, TUBE_TOP = 3.6, ROD_TOP = 1.32, ROD_R = 0.13;
+const EX = {neg:-0.75, pos:0.75};
+
+// bench
+const bench = new THREE.Mesh(new THREE.BoxGeometry(16, 0.4, 8), new THREE.MeshStandardMaterial({color:0x9b7653, roughness:0.8}));
+bench.position.set(1.5,-0.2,0); bench.receiveShadow = true; scene.add(bench);
+const mat2 = new THREE.Mesh(new THREE.BoxGeometry(5.2,0.03,4.4), new THREE.MeshStandardMaterial({color:0xe9ecef, roughness:0.9}));
+mat2.position.set(0,0.015,0.1); mat2.receiveShadow = true; scene.add(mat2);
+
+// lab wall behind the bench, so the clear liquids and gas pockets show up
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(40, 14), new THREE.MeshStandardMaterial({color:0x9fb0c6, roughness:0.95}));
+wall.position.set(1.5, 6.5, -4.0); wall.receiveShadow = true; scene.add(wall);
+// electrolysis cell (clear tub) with solution
+const cell = new THREE.Group(); scene.add(cell);
+cell.add(P(new THREE.Mesh(new THREE.CylinderGeometry(CELL_R, CELL_R, CELL_H, 64, 1, true), plasticMat), 'cell')).position.y = CELL_H/2 + 0.03;
+const base = new THREE.Mesh(new THREE.CylinderGeometry(CELL_R, CELL_R, 0.06, 64), new THREE.MeshStandardMaterial({color:0xdfe6ef, roughness:0.4, transparent:true, opacity:0.7}));
+base.position.y = 0.06; cell.add(P(base,'cell'));
+const rim = new THREE.Mesh(new THREE.TorusGeometry(CELL_R, 0.03, 8, 64), new THREE.MeshStandardMaterial({color:0xcfd8e3, roughness:0.3}));
+rim.rotation.x = Math.PI/2; rim.position.y = CELL_H + 0.03; cell.add(rim);
+const solution = P(new THREE.Mesh(new THREE.CylinderGeometry(CELL_R-0.04, CELL_R-0.04, SOL_TOP-0.09, 64), solMat), 'sol');
+solution.position.y = 0.09 + (SOL_TOP-0.09)/2; solution.renderOrder = 1; cell.add(solution);
+
+// graphite electrodes and copper coating
+const rods = {}, coats = {};
+for(const k of ['neg','pos']){
+  const r = P(new THREE.Mesh(new THREE.CylinderGeometry(ROD_R, ROD_R, ROD_TOP-0.06, 24), graphiteMat), k);
+  r.position.set(EX[k], 0.06 + (ROD_TOP-0.06)/2, 0); r.castShadow = true; cell.add(r); rods[k] = r;
+  const tip = new THREE.Mesh(new THREE.SphereGeometry(ROD_R, 16, 8, 0, Math.PI*2, 0, Math.PI/2), graphiteMat); tip.position.set(EX[k], ROD_TOP, 0); cell.add(P(tip,k));
+}
+const coat = P(new THREE.Mesh(new THREE.CylinderGeometry(ROD_R+0.03, ROD_R+0.03, ROD_TOP-0.12, 24), copperMat), 'cu');
+coat.position.set(EX.neg, 0.09 + (ROD_TOP-0.12)/2, 0); coat.visible = false; cell.add(coat);
+const coatTip = new THREE.Mesh(new THREE.SphereGeometry(ROD_R+0.03, 16, 8, 0, Math.PI*2, 0, Math.PI/2), copperMat); coatTip.position.set(EX.neg, ROD_TOP-0.03, 0); coat.add(coatTip); coatTip.position.set(0, (ROD_TOP-0.12)/2, 0);
+
+// inverted test tubes: glass, liquid inside, gas pocket at the top
+const tubes = {};
+function makeTube(k){
+  const g = new THREE.Group(); g.position.set(EX[k], 0, 0); scene.add(g);
+  const len = TUBE_TOP - MOUTH_Y;
+  const glass = P(new THREE.Mesh(new THREE.CylinderGeometry(TUBE_R, TUBE_R, len, 40, 1, true), glassMat), k==='neg'?'tubeN':'tubeP');
+  glass.position.y = MOUTH_Y + len/2; g.add(glass);
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(TUBE_R, 40, 12, 0, Math.PI*2, 0, Math.PI/2), glassMat); dome.position.y = TUBE_TOP; g.add(P(dome, k==='neg'?'tubeN':'tubeP'));
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(TUBE_R+0.015, 0.025, 8, 40), new THREE.MeshStandardMaterial({color:0xe6eef7, roughness:0.2, transparent:true, opacity:0.6})); lip.rotation.x = Math.PI/2; lip.position.y = MOUTH_Y; g.add(lip);
+  const liq = new THREE.Mesh(new THREE.CylinderGeometry(TUBE_R-0.025, TUBE_R-0.025, 1, 40), tubeLiqMat); liq.renderOrder = 2; g.add(liq);
+  const gas = new THREE.Mesh(new THREE.CylinderGeometry(TUBE_R-0.025, TUBE_R-0.025, 1, 40), gasMats[k]); gas.renderOrder = 3; g.add(gas);
+  const gasDome = new THREE.Mesh(new THREE.SphereGeometry(TUBE_R-0.025, 32, 10, 0, Math.PI*2, 0, Math.PI/2), gasMats[k]); gasDome.position.y = TUBE_TOP; g.add(gasDome);
+  const meniscus = new THREE.Mesh(new THREE.CircleGeometry(TUBE_R-0.03, 32), new THREE.MeshStandardMaterial({color:0x4f74a3, transparent:true, opacity:0.85, depthWrite:false, side:THREE.DoubleSide}));
+  meniscus.rotation.x = -Math.PI/2; g.add(meniscus);
+  tubes[k] = {g, liq, gas, gasDome, meniscus};
+}
+makeTube('neg'); makeTube('pos');
+const TUBE_IN = TUBE_TOP - MOUTH_Y;
+function setGas(k, f){ // f = share of the tube filled with gas (0..1)
+  const T = tubes[k]; const gl = Math.max(0.001, f*0.78*TUBE_IN); const ll = Math.max(0.001, TUBE_IN - gl);
+  T.gas.scale.y = gl; T.gas.position.y = TUBE_TOP - gl/2; T.gas.visible = f > 0.004; T.gasDome.visible = true;
+  T.liq.scale.y = ll; T.liq.position.y = MOUTH_Y + ll/2;
+  T.meniscus.position.y = TUBE_TOP - gl; T.meniscus.visible = f > 0.004;
+}
+
+// clamp stand holding the tubes
+const standMat = new THREE.MeshStandardMaterial({color:0x6c7480, roughness:0.4, metalness:0.6});
+const standBase = new THREE.Mesh(new THREE.BoxGeometry(2.6,0.12,1.3), new THREE.MeshStandardMaterial({color:0x30343b, roughness:0.6}));
+standBase.position.set(0,0.06,-2.55); standBase.castShadow = true; scene.add(P(standBase,'stand'));
+const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,5.0,12), standMat); rod.position.set(0,2.5,-2.55); rod.castShadow = true; scene.add(P(rod,'stand'));
+const bossBar = new THREE.Mesh(new THREE.BoxGeometry(1.9,0.1,0.1), standMat); bossBar.position.set(0,3.05,-2.55); scene.add(P(bossBar,'stand'));
+for(const k of ['neg','pos']){
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(0.08,0.08,2.55-TUBE_R), standMat); arm.position.set(EX[k]*1.27, 3.05, -(2.55+TUBE_R)/2); scene.add(P(arm,'stand'));
+  arm.lookAt(new THREE.Vector3(EX[k], 3.05, 0)); arm.position.set((EX[k]*1.27+EX[k])/2, 3.05, -(2.55-TUBE_R)/2 - TUBE_R);
+  const clampRing = new THREE.Mesh(new THREE.TorusGeometry(TUBE_R+0.04, 0.035, 8, 32), standMat); clampRing.rotation.x = Math.PI/2; clampRing.position.y = 3.05; tubes[k].g.add(clampRing);
+}
+
+// power pack
+const pack = new THREE.Group(); pack.position.set(4.3,0,0.3); scene.add(pack);
+const packFace = (()=>{ const c=document.createElement('canvas'); c.width=512; c.height=280; const x=c.getContext('2d');
+  x.fillStyle='#2e3440'; x.fillRect(0,0,512,280); x.fillStyle='#d8dee9'; x.font='bold 34px system-ui,Segoe UI,Arial'; x.fillText('LOW VOLTAGE',30,58); x.fillText('DC POWER SUPPLY',30,100);
+  x.font='bold 30px system-ui,Arial'; x.fillStyle='#ff6b6b'; x.fillText('+',350,250); x.fillStyle='#d8dee9'; x.fillText('−',118,250);
+  return new THREE.CanvasTexture(c); })();
+packFace.colorSpace = THREE.SRGBColorSpace;
+const packBox = new THREE.Mesh(new THREE.BoxGeometry(2.3,1.25,1.4), [new THREE.MeshStandardMaterial({color:0x3b4252}),new THREE.MeshStandardMaterial({color:0x3b4252}),new THREE.MeshStandardMaterial({color:0x434c5e}),new THREE.MeshStandardMaterial({color:0x3b4252}),new THREE.MeshStandardMaterial({map:packFace, roughness:0.6}),new THREE.MeshStandardMaterial({color:0x3b4252})]);
+packBox.position.y = 0.63; packBox.castShadow = true; pack.add(P(packBox,'pack'));
+const termMat = {neg: new THREE.MeshStandardMaterial({color:0x1d1d1f, roughness:0.4}), pos: new THREE.MeshStandardMaterial({color:0xc62828, roughness:0.4})};
+const TERM = {neg:[-0.55,0.32,0.75], pos:[0.55,0.32,0.75]};
+for(const k of ['neg','pos']){ const t = new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,0.18,16), termMat[k]); t.rotation.x = Math.PI/2; t.position.set(...TERM[k]); pack.add(P(t,'pack')); }
+const ledMat = new THREE.MeshStandardMaterial({color:0x2a3a2a, emissive:0x000000});
+const led = new THREE.Mesh(new THREE.SphereGeometry(0.07,12,8), ledMat); led.position.set(0.85,1.02,0.71); pack.add(led);
+const sw = new THREE.Mesh(new THREE.BoxGeometry(0.3,0.18,0.08), new THREE.MeshStandardMaterial({color:0xeceff4})); sw.position.set(0.85,0.75,0.72); pack.add(P(sw,'pack'));
+
+// leads from the power pack to the bottom of each electrode
+const wireMat = {neg: new THREE.MeshStandardMaterial({color:0x1d1d1f, roughness:0.5}), pos: new THREE.MeshStandardMaterial({color:0xc62828, roughness:0.5})};
+for(const k of ['neg','pos']){
+  const a = new THREE.Vector3(...TERM[k]).add(pack.position);
+  const pts = [a, a.clone().add(new THREE.Vector3(0,-0.1,0.5)), new THREE.Vector3(2.6, 0.06, k==='neg'?1.35:0.95), new THREE.Vector3(1.2, 0.05, k==='neg'?1.0:0.55), new THREE.Vector3(EX[k], 0.05, 0.25), new THREE.Vector3(EX[k], 0.05, 0)];
+  const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, 0.045, 8, false), wireMat[k]); m.castShadow = true; scene.add(P(m,'wire'));
+}
+
+/* ---------------------------------------------------------------- bubbles */
+const NB = 90;
+const bubbleGeo = new THREE.SphereGeometry(0.035, 10, 8);
+const bubbleMat = new THREE.MeshStandardMaterial({color:0xffffff, roughness:0.05, transparent:true, opacity:0.75});
+const bubbles = {};
+for(const k of ['neg','pos']){
+  const im = new THREE.InstancedMesh(bubbleGeo, bubbleMat, NB); im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); im.frustumCulled = false; scene.add(im);
+  const list = []; for(let i=0;i<NB;i++) list.push({y:-1, a:rnd()*6.28, r:0, s:0.6+rnd()*0.8, j:rnd()});
+  bubbles[k] = {im, list};
+}
+const tmpM = new THREE.Matrix4(), tmpQ = new THREE.Quaternion(), tmpS = new THREE.Vector3(), tmpP = new THREE.Vector3();
+function updateBubbles(dt, k, rate){
+  const B = bubbles[k], T = tubes[k];
+  const gasTop = TUBE_TOP - Math.max(0.05, T.gas.visible ? T.gas.scale.y : 0);
+  let alive = 0;
+  for(let i=0;i<NB;i++){
+    const b = B.list[i];
+    if(b.y < 0){ // waiting to form on the electrode surface
+      if(rate > 0 && rnd() < rate*dt*7){ b.y = 0.15 + rnd()*(ROD_TOP-0.2); b.a = rnd()*6.28; b.r = ROD_R + 0.02; b.v = 0.6 + rnd()*0.5; }
+      else { tmpM.makeScale(0,0,0); B.im.setMatrixAt(i, tmpM); continue; }
+    }
+    b.y += b.v*dt*1.6; b.r = Math.min(TUBE_R-0.07, b.r + dt*0.05);
+    if(b.y > gasTop - 0.03){ b.y = -1; tmpM.makeScale(0,0,0); B.im.setMatrixAt(i, tmpM); continue; }
+    alive++;
+    tmpP.set(T.g.position.x + Math.cos(b.a)*b.r, b.y + (T.g.position.y), Math.sin(b.a)*b.r);
+    tmpS.setScalar(b.s); tmpM.compose(tmpP, tmpQ, tmpS); B.im.setMatrixAt(i, tmpM);
+  }
+  B.im.instanceMatrix.needsUpdate = true;
+  return alive;
+}
+function clearBubbles(){ for(const k of ['neg','pos']){ for(const b of bubbles[k].list) b.y = -1; updateBubbles(0, k, 0); } }
+
+/* ---------------------------------------------------------------- ions (a simplified picture) */
+const NI = 44;
+const ionGeo = new THREE.SphereGeometry(0.075, 14, 10);
+const ionMat = new THREE.MeshStandardMaterial({color:0xffffff, roughness:0.35, emissive:0x111111});
+const ionMesh = new THREE.InstancedMesh(ionGeo, ionMat, NI); ionMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); ionMesh.frustumCulled = false; scene.add(ionMesh);
+let ions = [];
+function solDischarged(sol){ const S = SOLS[sol]; return { neg: S.neg==='copper' ? 'cu' : 'h', pos: S.pos==='chlorine' ? 'cl' : 'oh' }; }
+function ionPos(){ const a = rnd()*6.28, r = Math.sqrt(rnd())*(CELL_R-0.25); return new THREE.Vector3(Math.cos(a)*r, 0.2 + rnd()*(SOL_TOP-0.35), Math.sin(a)*r*0.6); }
+function resetIons(sol){
+  const kinds = SOLS[sol].ions; const plan = [[kinds[0],13],[kinds[1],13],['h',9],['oh',9]];
+  ions = []; for(const [k,n] of plan) for(let i=0;i<n;i++) ions.push({k, p:ionPos(), ph:rnd()*6.28});
+  ions.forEach((o,i)=>ionMesh.setColorAt(i, new THREE.Color(ION[o.k].color)));
+  ionMesh.instanceColor.needsUpdate = true;
+}
+function updateIons(dt){
+  if(!ionMesh.visible) return;
+  const dis = solDischarged(state.sol);
+  ions.forEach((o,i)=>{
+    const q = ION[o.k].q; o.ph += dt*3;
+    if(state.on){
+      const tx = q>0 ? EX.neg : EX.pos;
+      const d = new THREE.Vector3(tx - o.p.x, 0, -o.p.z*0.6); const dist = d.length();
+      const discharged = (q>0 && o.k===dis.neg) || (q<0 && o.k===dis.pos);
+      if(dist < ROD_R + 0.16){ if(discharged){ o.p = ionPos(); o.p.x = -Math.sign(tx)*(0.8 + rnd()*0.9); } }
+      else o.p.add(d.normalize().multiplyScalar(dt*0.45*(discharged?1:0.8)));
+    }
+    o.p.x += Math.sin(o.ph + i)*dt*0.05; o.p.y += Math.cos(o.ph*1.3 + i)*dt*0.05;
+    o.p.y = Math.min(SOL_TOP-0.1, Math.max(0.15, o.p.y));
+    tmpS.setScalar(o.k==='h' ? 0.75 : o.k==='so4' ? 1.25 : 1); tmpM.compose(o.p, tmpQ, tmpS); ionMesh.setMatrixAt(i, tmpM);
+  });
+  ionMesh.instanceMatrix.needsUpdate = true;
+}
+function ionKey(){
+  const k = [...SOLS[state.sol].ions];
+  $('#legend').innerHTML = `<div style="font-weight:800;color:var(--navy);margin-bottom:2px">Ions in ${SOLS[state.sol].short} solution</div>` +
+    k.map(id=>`<div><span class="sw" style="background:#${new THREE.Color(ION[id].color).getHexString()};border:1px solid #9aa3b2;width:12px;height:12px;border-radius:50%"></span><b>${ION[id].txt}</b> ${ION[id].name}</div>`).join('') +
+    `<div class="note">Only a few ions are drawn, far larger than real.</div>`;
+}
+
+/* ---------------------------------------------------------------- gas tests: splint, litmus and effects */
+const testGroup = new THREE.Group(); scene.add(testGroup); testGroup.visible = false;
+const splint = new THREE.Mesh(new THREE.BoxGeometry(0.07,1.7,0.07), new THREE.MeshStandardMaterial({color:0xd8b98a, roughness:0.8}));
+splint.position.y = -0.85; const splintHolder = new THREE.Group(); splintHolder.add(splint); testGroup.add(splintHolder);
+const emberMat = new THREE.MeshStandardMaterial({color:0x3a1a0a, emissive:0xff4a10, emissiveIntensity:1.6});
+const ember = new THREE.Mesh(new THREE.SphereGeometry(0.06,10,8), emberMat); splintHolder.add(ember);
+const glowTex = (()=>{ const c=document.createElement('canvas'); c.width=c.height=128; const x=c.getContext('2d'); const g=x.createRadialGradient(64,64,0,64,64,64); g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(0.35,'rgba(255,200,90,0.9)'); g.addColorStop(1,'rgba(255,120,20,0)'); x.fillStyle=g; x.fillRect(0,0,128,128); return new THREE.CanvasTexture(c); })();
+const flame = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex, transparent:true, depthWrite:false, blending:THREE.NormalBlending}));
+flame.scale.set(0.35,0.55,1); flame.position.y = 0.18; splintHolder.add(flame);
+const flash = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex, transparent:true, depthWrite:false, opacity:0})); testGroup.add(flash);
+const litmusMat = new THREE.MeshStandardMaterial({color:0x3c6fd8, roughness:0.9, side:THREE.DoubleSide});
+const litmus = new THREE.Mesh(new THREE.PlaneGeometry(0.22,0.9), litmusMat); const litmusHolder = new THREE.Group(); litmus.position.y = -0.3; litmusHolder.add(litmus); testGroup.add(litmusHolder);
+const tongs = new THREE.Mesh(new THREE.BoxGeometry(0.06,0.9,0.06), standMat); tongs.position.y = -1.1; litmusHolder.add(tongs);
+const resultLbl = (()=>{ const d=document.createElement('div'); d.className='orient'; d.style.fontSize='14px'; const o=new CSS2DObject(d); o.visible=false; scene.add(o); return o; })();
+
+/* ---------------------------------------------------------------- state */
+const state = { sol:'cucl2', on:false, t:0, gas:{neg:0,pos:0}, seen:{neg:false,pos:false}, test:null, tool:'burn' };
+const results = store.get('gcse-electrolysis.results', {});   // per solution: {negSeen, posSeen, negPick, posPick}
+const preds = store.get('gcse-electrolysis.preds', {});       // per solution: {neg, pos}
+const writeUp = store.get('gcse-electrolysis.writeup', {gapNeg:'', gapPos:'', text:''});
+const saveAll = ()=>{ store.set('gcse-electrolysis.results', results); store.set('gcse-electrolysis.preds', preds); store.set('gcse-electrolysis.writeup', writeUp); };
+const gasRate = p => p==='hydrogen' ? 1 : p==='oxygen' ? 0.5 : p==='chlorine' ? 0.42 : 0;   // illustrative: hydrogen collects about twice as fast as oxygen
+function setSolution(sol){
+  state.sol = sol; const S = SOLS[sol];
+  solMat.color.setHex(S.color); solMat.opacity = 0.16 + S.tint*0.55; tubeLiqMat.color.copy(solMat.color); tubeLiqMat.opacity = Math.min(0.75, solMat.opacity*1.25);
+  gasMats.neg.color.setHex(0xffffff); gasMats.pos.color.setHex(S.pos==='chlorine' ? 0xe6f2b8 : 0xffffff); gasMats.pos.opacity = S.pos==='chlorine' ? 0.3 : 0.0;
+  resetCell(); resetIons(sol); ionKey();
+}
+function resetCell(){
+  state.on = false; state.t = 0; state.gas = {neg:0,pos:0}; state.seen = {neg:false,pos:false}; state.test = null;
+  copperMat.opacity = 0; coat.visible = false; coat.scale.set(1,1,1);
+  const S = SOLS[state.sol]; solMat.color.setHex(S.color); tubeLiqMat.color.copy(solMat.color);
+  setGas('neg',0); setGas('pos',0); clearBubbles(); setPower(false);
+  for(const k of ['neg','pos']){ tubes[k].g.position.set(EX[k],0,0); }
+  testGroup.visible = false; resultLbl.visible = false;
+}
+function setPower(on){
+  state.on = on; ledMat.emissive.setHex(on ? 0x22dd55 : 0x000000); ledMat.color.setHex(on ? 0x58ff8a : 0x2a3a2a);
+  if(on) window.simStats && simStats.once('power-on');
+}
+function stepElectrolysis(dt){
+  if(!state.on) return;
+  state.t += dt;
+  const S = SOLS[state.sol];
+  for(const k of ['neg','pos']){
+    const prod = S[k];
+    if(prod==='copper'){ coat.visible = true; copperMat.opacity = Math.min(1, state.t/9); coat.scale.set(1 + Math.min(0.5, state.t/40), 1, 1 + Math.min(0.5, state.t/40)); }
+    else if(!(state.test && state.test.side===k)) { state.gas[k] = Math.min(1, state.gas[k] + dt*gasRate(prod)*0.045); setGas(k, state.gas[k]); }
+  }
+  if(S.fade){ const f = Math.min(0.4, state.t/60); solMat.color.setHex(S.color).lerp(new THREE.Color(0xdfe9f2), f); tubeLiqMat.color.copy(solMat.color); }
+  if(state.t > 9 && S.neg==='copper' && !state.seen.neg) markSeen('neg', false);
+}
+// pupils see an electrode's product either by testing its gas or (for copper) by looking
+function markSeen(k, announce=true){
+  if(state.seen[k]) return; state.seen[k] = true;
+  const S = SOLS[state.sol]; const r = (results[state.sol] ||= {});
+  r[k+'Seen'] = OBS[S[k]]; saveAll(); renderLab(STAGES[stageIdx]); renderResults();
+  if(state.seen.neg && state.seen.pos){ window.simStats && simStats.once('test-'+state.sol); if(SOL_ORDER.every(s=>results[s]?.negSeen && results[s]?.posSeen)) window.simStats && simStats.once('challenge-complete'); }
+}
+
+/* the gas test animation: lift the tube, bring the test up to its mouth, show the result */
+const TEST_T = 5.2;
+function startTest(k){
+  const S = SOLS[state.sol]; const prod = S[k];
+  if(state.test) return;
+  if(prod==='copper'){ goCam('neg'); setTimeout(()=>markSeen('neg'), 600); say('A pink-brown solid coats the negative electrode. This is copper.'); return; }
+  if(state.gas[k] < 0.35){ say('Not enough gas has collected yet. Keep the power on for a little longer.'); flashNote('Not enough gas yet. Keep the power on.'); return; }
+  state.test = {side:k, tool:state.tool, t:0, prod, ok: GAS_TEST[prod]===state.tool, said:false};
+  setPower(false); renderLab(STAGES[stageIdx]);
+  goCam('t'+k);
+}
+function updateTest(dt){
+  const T = state.test; if(!T) return;
+  T.t += dt; const t = T.t, k = T.side, s = k==='neg' ? -1 : 1;
+  const tube = tubes[k].g;
+  const up = smooth(0,0.7,t) - smooth(4.6,5.2,t), side = smooth(0.6,1.2,t) - smooth(4.1,4.7,t);
+  tube.position.set(EX[k] + s*1.3*side, 1.95*up, 0.7*side);
+  testGroup.visible = t > 0.9 && t < 4.6;
+  splintHolder.visible = T.tool!=='litmus'; litmusHolder.visible = T.tool==='litmus';
+  const mouth = new THREE.Vector3(tube.position.x, MOUTH_Y + tube.position.y, tube.position.z);
+  const approach = smooth(1.0,2.0,t) - smooth(3.6,4.4,t);
+  const from = mouth.clone().add(new THREE.Vector3(s*1.2, -1.4, 0.8));
+  const tipPos = from.clone().lerp(mouth.clone().add(new THREE.Vector3(0, T.tool==='glow' ? 0.55 : 0.05, 0)), approach);
+  if(T.tool==='litmus'){ litmusHolder.position.copy(tipPos).add(new THREE.Vector3(0,0.35*approach,0)); }
+  else { splintHolder.position.copy(tipPos); }
+  // starting state of the tool
+  const burning = T.tool==='burn', glowing = T.tool==='glow';
+  flame.visible = burning; ember.visible = glowing || burning; emberMat.emissiveIntensity = 1.6;
+  litmusMat.color.setHex(0x3c6fd8); flash.material.opacity = 0;
+  // the result
+  if(t > 2.1){
+    const r = smooth(2.1, 2.6, t);
+    if(T.ok && T.prod==='hydrogen'){ flash.position.copy(mouth); const f = Math.max(0, 1 - (t-2.1)/0.6); flash.material.opacity = f; flash.scale.setScalar(0.4 + 1.6*(1-f)); if(t > 2.4) flame.visible = false; }
+    if(T.ok && T.prod==='oxygen'){ flame.visible = true; flame.scale.set(0.35*r+0.01, 0.6*r+0.01, 1); }
+    if(T.ok && T.prod==='chlorine'){ litmusMat.color.setHex(0x3c6fd8).lerp(new THREE.Color(0xf4f4ef), r); }
+    if(!T.said){ T.said = true; const msg = testMessage(T); resultLbl.element.textContent = msg.short; resultLbl.visible = true; resultLbl.position.copy(mouth).add(new THREE.Vector3(s*0.4, 0.95, 0.2)); say(msg.say); if(T.ok) markSeen(k); }
+  }
+  if(t > 4.3){ state.gas[k] = 0; setGas(k, 0); }
+  if(t >= TEST_T){ state.test = null; tube.position.set(EX[k],0,0); testGroup.visible = false; setTimeout(()=>{ resultLbl.visible = false; }, 1800); renderLab(STAGES[stageIdx]); }
+}
+function testMessage(T){
+  if(T.ok){
+    if(T.prod==='hydrogen') return {short:'Squeaky pop: hydrogen', say:'Squeaky pop. The gas is hydrogen.'};
+    if(T.prod==='oxygen') return {short:'The splint relights: oxygen', say:'The glowing splint relights. The gas is oxygen.'};
+    return {short:'Litmus bleached white: chlorine', say:'The damp litmus paper is bleached white. The gas is chlorine.'};
+  }
+  return {short:'No positive result. Try another test.', say:'No positive result. This test does not identify this gas. Collect more gas and try another test.'};
+}
+let noteTimer = null;
+function flashNote(t){ const n = $('#labNote'); if(!n) return; n.textContent = t; clearTimeout(noteTimer); noteTimer = setTimeout(()=>{ if($('#labNote')) $('#labNote').textContent=''; }, 3500); }
+
+/* ---------------------------------------------------------------- labels */
+const labelObjs = {};
+function buildLabels(){
+  for(const id in PARTS){
+    const p = PARTS[id]; const d = document.createElement('div'); d.className = 'lbl'; d.innerHTML = p.name;
+    const o = new CSS2DObject(d); o.position.set(...p.at); scene.add(o); labelObjs[id] = {o, d};
+  }
+}
+let showAll = false, hlSet = new Set(), hoverId = null;
+function refreshLabels(){
+  for(const id in labelObjs){
+    const {d} = labelObjs[id];
+    let show = showAll || hlSet.has(id) || hoverId===id;
+    if(id==='cu' && !(coat.visible && copperMat.opacity > 0.3)) show = false;
+    if(state.test && (id==='tubeN'||id==='tubeP')) show = false;
+    d.classList.toggle('show', show); d.classList.toggle('hl', hlSet.has(id));
+  }
+}
+function setHighlight(ids, t){
+  const on = ids.has('neg') || ids.has('pos');
+  graphiteMat.emissive.setHex(on ? 0x4a3a00 : 0x000000); graphiteMat.emissiveIntensity = on ? (0.5+0.5*Math.sin(t*4)) : 0;
+}
+
+/* ---------------------------------------------------------------- camera */
+const CAMS = {
+  overview:{p:[1.8,4.8,11.8], t:[1.4,1.5,0]},
+  cell:    {p:[0,3.6,10.6], t:[0,2.0,0]},
+  tneg:    {p:[-3.6,4.0,9.4], t:[-2.0,3.0,0.6]},
+  tpos:    {p:[3.6,4.0,9.4], t:[2.0,3.0,0.6]},
+  neg:     {p:[-1.6,2.4,5.4], t:[-1.0,1.5,0]},
+  pos:     {p:[1.6,2.4,5.4], t:[1.0,1.5,0]}
+};
+let camAnim = null;
+function narrowFactor(){ const a = innerWidth/innerHeight; return a < 0.8 ? 1.6 : a < 1.2 ? 1.2 : 1; }
+function goCam(name, instant=false){
+  const c = CAMS[name]; if(!c) return;
+  const t = V(c.t); const p = V(c.p).sub(t).multiplyScalar(narrowFactor()).add(t);
+  const W=innerWidth, H=innerHeight, dist=p.distanceTo(t), halfH=Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*dist, unit=halfH/(H/2);
+  const st=$('#stage').getBoundingClientRect();
+  if(W<=760 && H>W){ const top=$('#top').getBoundingClientRect().bottom+4, bottom=st.top-6; const dy=(H/2-(top+bottom)/2)*unit; t.y-=dy; p.y-=dy; }
+  else if(W/H > 1.15){ const left=st.right+6; const dx=((left+W)/2-W/2)*unit; t.x-=dx; p.x-=dx; }
+  else { const top=$('#top').getBoundingClientRect().bottom+4, bottom=st.top-6; const dy=(H/2-(top+bottom)/2)*unit; t.y-=dy; p.y-=dy; }
+  if(instant || reduceMotion){ camera.position.copy(p); controls.target.copy(t); camAnim=null; return; }
+  camAnim = {p0:camera.position.clone(), t0:controls.target.clone(), p1:p, t1:t, k:0};
+}
+
+/* ---------------------------------------------------------------- stage UI */
+let stageIdx = 0, playing = !reduceMotion, speed = 1, autoTour = false, autoTimer = null, soundOn = true, audioReady = false;
+$('#dots').innerHTML = STAGES.map((s,i)=>`<button class="dot" role="tab" aria-label="Stage ${i+1}: ${s.name}" data-i="${i}"></button>`).join('');
+$('#dots').addEventListener('click', e=>{ const b=e.target.closest('.dot'); if(b) goStage(+b.dataset.i); });
+function setIons(on){ ionMesh.visible = on; $('#bIons').setAttribute('aria-pressed', on); $('#legend').classList.toggle('on', on); }
+function goStage(i, speak=true){
+  stageIdx = Math.max(0, Math.min(STAGES.length-1, i));
+  const S = STAGES[stageIdx];
+  $('#stageNum').textContent = `${stageIdx+1} / ${STAGES.length}`;
+  $('#partTag').textContent = S.part;
+  $('#stageName').textContent = S.name;
+  $('#caption').textContent = S.text;
+  [...$('#dots').children].forEach((d,k)=>{ d.classList.toggle('done', k<stageIdx); d.classList.toggle('on', k===stageIdx); d.setAttribute('aria-selected', k===stageIdx); });
+  hlSet = new Set(S.hl);
+  setSolution(S.sol);
+  setIons(!!S.ions);
+  renderLab(S);
+  goCam(S.cam); $('#cam').value = S.cam;
+  refreshLabels();
+  $('#bPrev').disabled = stageIdx===0;
+  $('#bNext').disabled = stageIdx===STAGES.length-1;
+  if(stageIdx===STAGES.length-1) window.simStats && simStats.once('tour-complete');
+  if(speak) narrate(S);
+  syncStageH();
+}
+function syncStageH(){ document.documentElement.style.setProperty('--stageH', $('#stage').offsetHeight+'px'); }
+try{ new ResizeObserver(syncStageH).observe($('#stage')); }catch(e){}
+
+const opt = (v, cur, label) => `<option value="${v}"${v===cur?' selected':''}>${label||CAP(v)}</option>`;
+function renderLab(S){
+  const L = $('#lab'); let h = '';
+  const sol = state.sol, Sol = SOLS[sol];
+  if(S.lab==='ions' || S.lab==='why'){
+    h = `<div class="lrow"><button class="btn seg" id="pwr" aria-pressed="${state.on}">${state.on?'⏻ Switch off':'⏻ Switch on'}</button>
+      ${S.lab==='why' ? segBtns('sol', SOL_ORDER.map(s=>[s, CAP(SOLS[s].short)]), sol) : ''}</div>
+      <div class="small">${state.on ? 'Positive ions drift to the negative electrode. Negative ions drift to the positive electrode.' : 'The ions move about at random until the power is switched on.'}</div>`;
+  } else if(S.lab==='run'){
+    const pr = preds[sol] || {}; const r = results[sol] || {};
+    const done = state.seen.neg && state.seen.pos;
+    h = `<div class="lrow"><span class="lt">1 Predict</span>
+        <label for="pNeg" class="small">At −</label><select id="pNeg">${opt('', pr.neg||'', 'Choose…')}${PRODUCTS.map(p=>opt(p, pr.neg))}</select>
+        <label for="pPos" class="small">At +</label><select id="pPos">${opt('', pr.pos||'', 'Choose…')}${PRODUCTS.map(p=>opt(p, pr.pos))}</select></div>
+      <div class="lrow"><span class="lt">2</span><button class="btn seg" id="pwr" aria-pressed="${state.on}" ${state.test?'disabled':''}>${state.on?'⏻ Switch off':'⏻ Switch on'}</button>
+        <span class="small">${state.on ? 'Electrolysis running…' : state.t>0 ? 'Power off' : 'Power off'}</span></div>
+      <div class="lrow"><span class="lt">3 Pick a test</span>${segBtns('tool', Object.entries(TOOLS).map(([k,v])=>[k, v.replace(' paper','')]), state.tool)}</div>
+      <div class="lrow"><span class="lt">4</span><button class="btn seg" id="tNeg" ${state.test?'disabled':''}>${Sol.neg==='copper' ? '🔍 Look at −' : '🧪 Test the gas at −'}</button>
+        <button class="btn seg" id="tPos" ${state.test?'disabled':''}>🧪 Test the gas at +</button></div>
+      <div class="small" id="labNote" role="status"></div>
+      ${(state.seen.neg || state.seen.pos) ? `<div class="obs">${state.seen.neg ? `<b>− electrode:</b> ${OBS[Sol.neg]}<br>` : ''}${state.seen.pos ? `<b>+ electrode:</b> ${OBS[Sol.pos]}` : ''}
+        ${sol==='na2so4' && state.seen.neg && state.seen.pos ? '<br>About twice as much gas collects at the negative electrode as at the positive electrode.' : ''}
+        ${Sol.fade && state.t > 12 ? '<br>The blue colour of the solution slowly fades.' : ''}
+        ${done && pr.neg && pr.pos ? `<br><b>Your prediction:</b> ${CAP(pr.neg)} <span class="${pr.neg===Sol.neg?'ok':'no'}">${pr.neg===Sol.neg?'✓':'✗'}</span>, ${CAP(pr.pos)} <span class="${pr.pos===Sol.pos?'ok':'no'}">${pr.pos===Sol.pos?'✓':'✗'}</span>` : ''}
+        ${done ? '<br>Now record your results in the <b>Results</b> table.' : ''}</div>` : ''}`;
+  } else if(S.lab==='challenge'){
+    h = CHALLENGE.map((c,i)=>`<div class="lrow"><span class="lt">${c.name}</span></div>
+      <div class="lrow"><label class="small" for="cN${i}">− electrode</label><select id="cN${i}">${opt('', '', 'Choose…')}${c.opts.map(p=>opt(p))}</select>
+      <label class="small" for="cP${i}">+ electrode</label><select id="cP${i}">${opt('', '', 'Choose…')}${c.opts.map(p=>opt(p))}</select></div>
+      <div class="small" id="cF${i}" role="status"></div>`).join('') + `<div class="lrow"><button class="btn seg" id="cCheck">Check my predictions</button></div>`;
+  } else if(S.lab==='write'){
+    h = `<div class="lrow"><button class="btn primary" id="openRes">📝 Open the results table</button></div>`;
+  }
+  L.innerHTML = h; L.classList.toggle('on', !!h);
+  const pw = $('#pwr'); if(pw) pw.onclick = ()=>{ setPower(!state.on); renderLab(S); };
+  const pn = $('#pNeg'), pp = $('#pPos');
+  if(pn) pn.onchange = ()=>{ (preds[sol] ||= {}).neg = pn.value; saveAll(); };
+  if(pp) pp.onchange = ()=>{ (preds[sol] ||= {}).pos = pp.value; saveAll(); };
+  const tn = $('#tNeg'), tp = $('#tPos');
+  if(tn) tn.onclick = ()=>startTest('neg');
+  if(tp) tp.onclick = ()=>startTest('pos');
+  L.querySelectorAll('.seg[data-g]').forEach(b=>b.onclick = ()=>{
+    if(b.dataset.g==='tool'){ state.tool = b.dataset.v; renderLab(S); }
+    if(b.dataset.g==='sol'){ setSolution(b.dataset.v); setPower(true); renderLab(S); }
+  });
+  const cc = $('#cCheck'); if(cc) cc.onclick = ()=>{
+    CHALLENGE.forEach((c,i)=>{ const n = $('#cN'+i).value, p = $('#cP'+i).value; const ok = n===c.neg && p===c.pos;
+      $('#cF'+i).innerHTML = (!n || !p) ? 'Choose both products first.' : ok ? `<span class="ok">✓ Correct.</span> ${c.why}` : `<span class="no">✗ Not quite.</span> Use the rules above and try again.`; });
+    say(CHALLENGE.every((c,i)=>$('#cN'+i).value===c.neg && $('#cP'+i).value===c.pos) ? 'Both correct. You used the rules to predict the products.' : 'Not quite. Use the rules and try again.');
+    syncStageH();
+  };
+  const orr = $('#openRes'); if(orr) orr.onclick = ()=>openPanel('#pResults');
+  syncStageH();
+}
+function segBtns(group, items, cur){ return items.map(([v,t])=>`<button class="btn seg" data-g="${group}" data-v="${v}" aria-pressed="${v===cur}">${t}</button>`).join(''); }
+
+/* ---------------------------------------------------------------- results table and conclusion */
+function renderResults(){
+  const rows = SOL_ORDER.map(s=>{ const r = results[s] || {}; const S = SOLS[s];
+    const cell = (k)=>`<td data-h="${k==='neg'?'Negative electrode: what you saw':'Positive electrode: what you saw'}">${r[k+'Seen'] ? `<span class="seen">${r[k+'Seen']}</span>` : '<span class="wait">Not tested yet</span>'}</td>
+      <td data-h="${k==='neg'?'Product at negative electrode':'Product at positive electrode'}" class="${r._checked && r[k+'Pick'] ? (r[k+'Pick']===S[k]?'right':'wrong') : ''}"><select data-s="${s}" data-k="${k}" aria-label="${S.short}: product at the ${k==='neg'?'negative':'positive'} electrode">${opt('', r[k+'Pick']||'', 'Choose…')}${PRODUCTS.map(p=>opt(p, r[k+'Pick']))}</select></td>`;
+    return `<tr><th scope="row" data-h="Solution">${CAP(S.short)} solution</th>${cell('neg')}${cell('pos')}</tr>`; }).join('');
+  const pr = SOL_ORDER.filter(s=>preds[s]?.neg && preds[s]?.pos);
+  $('#res').innerHTML = `<p>Name: ______________________ &nbsp; Date: ____________</p>
+    <p class="note">Electrolysis of aqueous solutions using inert (graphite) electrodes. AQA required practical.</p>
+    <table><thead><tr><th>Solution</th><th>Negative electrode: what you saw</th><th>Product</th><th>Positive electrode: what you saw</th><th>Product</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="resbtns"><button class="btn" id="resCheck">Check my table</button><span id="resMsg" class="note" role="status"></span></div>
+    ${pr.length ? `<h3>Your hypotheses</h3><ul>${pr.map(s=>`<li>${CAP(SOLS[s].short)}: ${preds[s].neg} at the negative electrode, ${preds[s].pos} at the positive electrode. ${preds[s].neg===SOLS[s].neg && preds[s].pos===SOLS[s].pos ? '<b>Supported</b> by the results.' : '<b>Not fully supported</b> by the results.'}</li>`).join('')}</ul>` : ''}
+    <h3>Conclusion</h3>
+    <div class="gap"><p>At the negative electrode, hydrogen is produced if the metal is
+      <select id="gNeg" aria-label="more or less reactive">${opt('', writeUp.gapNeg, '…')}${opt('more', writeUp.gapNeg)}${opt('less', writeUp.gapNeg)}</select> reactive than hydrogen.</p>
+      <p>At the positive electrode, oxygen is produced unless the solution contains
+      <select id="gPos" aria-label="which ions">${opt('', writeUp.gapPos, '…')}${opt('halide', writeUp.gapPos)}${opt('sulfate', writeUp.gapPos)}${opt('metal', writeUp.gapPos)}</select> ions, when the halogen is produced.</p>
+      <p id="gMsg" class="note" role="status"></p></div>
+    <label for="concl"><b>Write your conclusion.</b> Were your hypotheses right? Use the rules, and the reactivity of sodium and copper compared with hydrogen, to explain your results.</label>
+    <textarea id="concl">${(writeUp.text||'').replace(/</g,'&lt;')}</textarea>
+    <div class="resbtns"><button class="btn primary" id="resPrint">🖨 Print or save as PDF</button><button class="btn" id="resClear">Clear my answers</button></div>
+    <p class="note">Your answers are kept in this browser on this device only.</p>`;
+  $('#res').querySelectorAll('select[data-s]').forEach(sel=>sel.onchange = ()=>{ const r = (results[sel.dataset.s] ||= {}); r[sel.dataset.k+'Pick'] = sel.value; r._checked = false; saveAll(); renderResults(); });
+  $('#resCheck').onclick = ()=>{
+    let right = 0, total = 0, untested = 0;
+    for(const s of SOL_ORDER){ const r = (results[s] ||= {}); r._checked = true; for(const k of ['neg','pos']){ total++; if(r[k+'Pick']===SOLS[s][k]) right++; if(!r[k+'Seen']) untested++; } }
+    saveAll(); renderResults(); $('#resMsg').textContent = `${right} of ${total} products correct.` + (untested ? ` ${untested} not tested yet: go back to the tests to see them.` : '');
+    if(right===total) window.simStats && simStats.once('results-correct');
+  };
+  const gN = $('#gNeg'), gP = $('#gPos');
+  const gapCheck = ()=>{ writeUp.gapNeg = gN.value; writeUp.gapPos = gP.value; saveAll();
+    $('#gMsg').textContent = (gN.value && gP.value) ? ((gN.value==='more' && gP.value==='halide') ? '✓ Both rules are correct.' : '✗ One rule is not right yet. Look back at your results.') : ''; };
+  gN.onchange = gP.onchange = gapCheck; if(gN.value && gP.value) gapCheck();
+  $('#concl').oninput = e=>{ writeUp.text = e.target.value; saveAll(); };
+  $('#resPrint').onclick = ()=>{ window.simStats && simStats.once('results-printed'); window.print(); };
+  $('#resClear').onclick = ()=>{ if(!confirm('Clear your results, predictions and conclusion?')) return; for(const k in results) delete results[k]; for(const k in preds) delete preds[k]; writeUp.gapNeg = writeUp.gapPos = writeUp.text = ''; saveAll(); renderResults(); renderLab(STAGES[stageIdx]); };
+}
+
+/* ---------------------------------------------------------------- narration */
+let voice = null;
+function pickVoice(){ try{ const vs = speechSynthesis.getVoices(); voice = vs.find(v=>/en-GB/i.test(v.lang) && /female|libby|sonia|serena|kate|google uk english female/i.test(v.name)) || vs.find(v=>/en-GB/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null; }catch(e){} }
+try{ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }catch(e){}
+/* Recorded narration (ElevenLabs, Alice). ONE shared Audio element: iPhones only let a player the student
+   started keep playing, so reusing it keeps narration working as the tour moves on by itself. */
+const NARR = {
+"The aim is to investigate what happens when aqueous solutions are electrolysed using inert electrodes. You will electrolyse four salt solutions. Before each one, predict what forms at each electrode. That prediction is your hypothesis, and your results will test it.": "audio/ge-stage1.mp3",
+"The electrolysis cell holds the salt solution. Two graphite rods are the electrodes. Graphite is inert, so it does not react. An upside-down test tube full of solution sits over each electrode to collect any gas. The power pack gives a low-voltage direct current. Wear eye protection. Chlorine is toxic, so keep the room well ventilated, do not breathe the gas in, and switch off as soon as you have tested it.": "audio/ge-stage2.mp3",
+"In a solution the ions are free to move. When the power is on, positive ions move to the negative electrode, called the cathode. Negative ions move to the positive electrode, called the anode. Water also gives a small number of hydrogen ions and hydroxide ions. Switch the power on and watch the ions.": "audio/ge-stage3.mp3",
+"Copper chloride solution contains copper ions and chloride ions. Predict what will form at each electrode, then switch on. Look closely at the negative electrode, and test the gas that collects at the positive electrode.": "audio/ge-stage4.mp3",
+"Sodium chloride solution contains sodium ions and chloride ions. Predict, switch on, then test the gas that collects at each electrode.": "audio/ge-stage5.mp3",
+"Copper sulfate solution contains copper ions and sulfate ions. Predict, switch on, then look closely at the negative electrode and test the gas at the positive electrode.": "audio/ge-stage6.mp3",
+"Sodium sulfate solution contains sodium ions and sulfate ions. Predict, switch on, then test the gas at each electrode. Compare how much gas collects in each tube.": "audio/ge-stage7.mp3",
+"In the solution, water molecules break down, producing hydrogen ions and hydroxide ions. At the negative electrode, sodium is more reactive than hydrogen, so hydrogen is produced, not sodium. Copper is less reactive than hydrogen, so copper is produced. At the positive electrode, chloride ions give chlorine. Sulfate ions are not discharged, so oxygen is produced from the hydroxide ions instead.": "audio/ge-stage8.mp3",
+"Here are the rules. At the negative electrode, hydrogen is produced if the metal is more reactive than hydrogen. If it is less reactive, the metal is produced. At the positive electrode, oxygen is produced unless the solution contains halide ions, when the halogen is produced. Use the rules to predict the products for two new solutions.": "audio/ge-stage9.mp3",
+"Open your results table and choose the product at each electrode, then check it. Finish with a conclusion. Say whether your hypotheses were right, and use the rules to explain your results.": "audio/ge-stage10.mp3",
+"Negative electrode (cathode). A graphite rod joined to the negative terminal. Positive ions move towards it.": "audio/ge-part-neg.mp3",
+"Positive electrode (anode). A graphite rod joined to the positive terminal. Negative ions move towards it.": "audio/ge-part-pos.mp3",
+"Electrolyte. The salt solution. Its ions are free to move, so it conducts electricity.": "audio/ge-part-sol.mp3",
+"Electrolysis cell. Holds the electrolyte. The graphite electrodes come up through the base.": "audio/ge-part-cell.mp3",
+"Test tube (negative side). Starts full of solution, upside down over the electrode. Any gas made there collects at the top.": "audio/ge-part-tubeN.mp3",
+"Test tube (positive side). Starts full of solution, upside down over the electrode. Any gas made there collects at the top.": "audio/ge-part-tubeP.mp3",
+"Power pack. Gives a low-voltage direct current (DC).": "audio/ge-part-pack.mp3",
+"Leads. Join each electrode to a terminal of the power pack. Electrons flow in the leads; ions move in the solution.": "audio/ge-part-wire.mp3",
+"Clamp stand. Holds the test tubes in place.": "audio/ge-part-stand.mp3",
+"Copper. Pink-brown copper metal forming on the negative electrode.": "audio/ge-part-cu.mp3",
+"Correct. Graphite is inert. It carries the current into the solution without reacting, so it does not change the products.": "audio/ge-quiz1.mp3",
+"Correct. Oxygen relights a glowing splint.": "audio/ge-quiz2.mp3",
+"Correct. Chlorine bleaches damp litmus paper and turns it white.": "audio/ge-quiz3.mp3",
+"Correct. Copper is less reactive than hydrogen, so copper is produced at the negative electrode.": "audio/ge-quiz4.mp3",
+"Correct. Sodium is more reactive than hydrogen, so hydrogen is produced at the negative electrode.": "audio/ge-quiz5.mp3",
+"Correct. The solution has no halide ions, so oxygen is produced at the positive electrode.": "audio/ge-quiz6.mp3",
+"Correct. Potassium is more reactive than hydrogen, so hydrogen forms at the negative electrode. Bromide is a halide ion, so bromine forms at the positive electrode.": "audio/ge-quiz7.mp3",
+"Correct. In the aqueous solution, water molecules break down, producing hydrogen ions and hydroxide ions.": "audio/ge-quiz8.mp3",
+"Correct. Positive ions are attracted to the negative electrode, the cathode.": "audio/ge-quiz9.mp3",
+"Not quite. Try again, or tap “Show me”.": "audio/ge-quiz-no.mp3",
+"Squeaky pop. The gas is hydrogen.": "audio/ge-test-h2.mp3",
+"The glowing splint relights. The gas is oxygen.": "audio/ge-test-o2.mp3",
+"The damp litmus paper is bleached white. The gas is chlorine.": "audio/ge-test-cl2.mp3",
+"No positive result. This test does not identify this gas. Collect more gas and try another test.": "audio/ge-test-none.mp3",
+"Not enough gas has collected yet. Keep the power on for a little longer.": "audio/ge-test-wait.mp3",
+"A pink-brown solid coats the negative electrode. This is copper.": "audio/ge-look-cu.mp3",
+"Both correct. You used the rules to predict the products.": "audio/ge-chal-yes.mp3",
+"Not quite. Use the rules and try again.": "audio/ge-chal-no.mp3",
+"Tour complete. Now try Test yourself.": "audio/ge-tour-end.mp3"
+};
+const __narr = new Audio(); __narr.preload = 'auto'; let __cur = null, speaking = false;
+function __norm(t){ return String(t).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim(); }
+function __stopClip(){ if(__cur){ try{ __cur.pause(); }catch(e){} __cur = null; } }
+function __playClip(text, onEnd){ const src = NARR[__norm(text)]; if(!src) return false;
+  __stopClip(); const a = __narr; a.muted = false;
+  if(a._src !== src){ a.src = src; a._src = src; } else { try{ a.currentTime = 0; }catch(e){} }
+  a.onended = ()=>{ if(__cur===a) __cur = null; onEnd && onEnd(); };
+  __cur = a; const p = a.play(); if(p && p.catch) p.catch(()=>{ onEnd && onEnd(); }); return true; }
+function __primeClip(){ try{ const a = __narr; const f = Object.values(NARR)[0]; if(!f) return; if(!a.src){ a.src = f; a._src = f; } a.muted = true; const p = a.play();
+  if(p && p.then) p.then(()=>{ if(__cur!==a) a.pause(); a.muted = false; }, ()=>{ a.muted = false; }); else a.muted = false; }catch(e){ __narr.muted = false; } }
+function clipPlaying(){ return !!(__cur && !__cur.paused && !__cur.ended); }
+function narrating(){ return speaking || clipPlaying(); }
+function say(text, onEnd){
+  try{ speechSynthesis.cancel(); }catch(e){} __stopClip(); speaking = false;
+  if(!(soundOn && audioReady)) return false;
+  if(__playClip(text, onEnd)) return true;
+  try{ const u = new SpeechSynthesisUtterance(__norm(text)); if(voice) u.voice = voice; u.lang = 'en-GB'; u.rate = 0.95;
+    u.onend = u.onerror = ()=>{ speaking = false; onEnd && onEnd(); }; speaking = true; speechSynthesis.speak(u); return true; }catch(e){ speaking = false; return false; }
+}
+function narrate(S){
+  clearTimeout(autoTimer);
+  const words = S.text.split(/\s+/).length;
+  const readMs = Math.max(6000, words/2.6*1000 + 1500);
+  const next = ()=>{ if(autoTour && stageIdx < STAGES.length-1){ autoTimer = setTimeout(()=>goStage(stageIdx+1), 1500); }
+    else if(autoTour){ setAuto(false); setTimeout(()=>{ if(!narrating()) say('Tour complete. Now try Test yourself.'); }, 600); } };
+  let done = false; const fin = ()=>{ if(done) return; done = true; next(); };
+  if(!say(S.text, fin)){ if(autoTour) autoTimer = setTimeout(fin, readMs); return; }
+  if(autoTour) autoTimer = setTimeout(()=>{ if(!narrating()) fin(); else { const w = setInterval(()=>{ if(!narrating()){ clearInterval(w); fin(); } }, 400); } }, readMs*2.2);
+}
+function setAuto(on){ autoTour = on; $('#bAuto').setAttribute('aria-pressed', on); if(on) narrate(STAGES[stageIdx]); else clearTimeout(autoTimer); }
+function startAudio(e){
+  if(audioReady) return; audioReady = true; $('#hint').style.display='none';
+  if(e && e.target && e.target.closest && e.target.closest('#bSound')){ __primeClip(); return; }
+  if(soundOn) narrate(STAGES[stageIdx]); else __primeClip();
+}
+// phones only allow audio when the tap ends, so listen for pointerup (not pointerdown)
+['pointerup','click','keydown'].forEach(ev=>window.addEventListener(ev, startAudio, {capture:true}));
+
+$('#bSound').onclick = ()=>{ soundOn = !soundOn; $('#bSound').textContent = soundOn?'🔊':'🔇'; $('#bSound').setAttribute('aria-pressed', soundOn); if(!soundOn){ try{speechSynthesis.cancel();}catch(e){} __stopClip(); $('#hint').style.display='none'; } else if(audioReady) narrate(STAGES[stageIdx]); };
+$('#bMin').onclick = ()=>{ const m = $('#stage').classList.toggle('min'); $('#bMin').textContent = m?'▴':'▾'; $('#bMin').setAttribute('aria-expanded', !m); $('#bMin').setAttribute('aria-label', m?'Show the text':'Hide the text'); syncStageH(); goCam($('#cam').value); };
+$('#bPrev').onclick = ()=>goStage(stageIdx-1);
+$('#bNext').onclick = ()=>goStage(stageIdx+1);
+$('#bAuto').onclick = ()=>setAuto(!autoTour);
+$('#bPlay').onclick = ()=>setPlaying(!playing);
+function setPlaying(on){ playing = on; $('#bPlay').textContent = on?'⏸':'▶'; $('#bPlay').setAttribute('aria-label', on?'Pause':'Play'); }
+function setSpeed(v){ speed = v; $('#spd').value = v; $('#spdOut').innerHTML = `<b>${v}×</b><br><span>${v<1?'Slow motion':v>1?'Speeded up':'Real time is much slower: gas takes minutes to collect'}</span>`; }
+$('#spd').oninput = e=>setSpeed(+e.target.value);
+$('#cam').onchange = e=>goCam(e.target.value);
+$('#bLabels').onclick = ()=>{ showAll=!showAll; $('#bLabels').setAttribute('aria-pressed', showAll); refreshLabels(); };
+$('#bIons').onclick = ()=>setIons(!ionMesh.visible);
+$('#bReset').onclick = ()=>{ resetCell(); renderLab(STAGES[stageIdx]); };
+
+/* panels */
+function openPanel(id){ closeAll(); $(id).classList.add('open'); if(id!=='#helpPop') $('#backdrop').classList.add('open'); const c=$(id).querySelector('[data-close]'); c && c.focus(); if(id==='#pResults') renderResults(); }
+function closeAll(){ document.querySelectorAll('.panel.open,#helpPop.open,.backdrop.open').forEach(e=>e.classList.remove('open')); }
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
+$('#backdrop').onclick = closeAll;
+$('#bLearn').onclick = ()=>openPanel('#pLearn');
+$('#bResults').onclick = ()=>openPanel('#pResults');
+$('#bQuiz').onclick = ()=>openPanel('#pQuiz');
+$('#bHelp').onclick = ()=>{ $('#helpPop').classList.contains('open') ? closeAll() : openPanel('#helpPop'); };
+document.addEventListener('pointerdown', e=>{ const hp=$('#helpPop'); if(hp.classList.contains('open') && !hp.contains(e.target) && e.target!==$('#bHelp')) hp.classList.remove('open'); });
+window.addEventListener('keydown', e=>{
+  if((e.target.tagName==='INPUT' || e.target.tagName==='TEXTAREA' || e.target.tagName==='SELECT') && e.key!=='Escape') return;
+  if(e.key==='Escape') return closeAll();
+  if(document.querySelector('.panel.open')) return;
+  if(e.key===' '){ e.preventDefault(); setPlaying(!playing); }
+  else if(e.key==='ArrowRight') goStage(stageIdx+1);
+  else if(e.key==='ArrowLeft') goStage(stageIdx-1);
+  else if(['1','2','3','4'].includes(e.key)){ const n=['overview','cell','neg','pos'][+e.key-1]; $('#cam').value=n; goCam(n); }
+  else if(e.key==='l'||e.key==='L') $('#bLabels').click();
+  else if(e.key==='i'||e.key==='I') $('#bIons').click();
+  else if(e.key==='r'||e.key==='R') openPanel('#pResults');
+});
+
+$('#learnBody').innerHTML = `
+  <h3>By the end, you can…</h3><ol>${OUTCOMES.map(o=>`<li>${o}</li>`).join('')}</ol>
+  <h3>Common misconceptions</h3>
+  ${MISCON.map(m=>`<div class="mc"><div class="wrong"><b>✗ Wrong idea</b><br>${m[0]}</div><div class="right"><b>✓ Correct idea</b><br>${m[1]}</div></div>`).join('')}
+  <h3>Specification link</h3>
+  <p>AQA GCSE Chemistry (8462): 4.4.3.4 Electrolysis of aqueous solutions, required practical activity 3.<br>
+  AQA GCSE Combined Science: Trilogy (8464): 5.4.3.4 Electrolysis of aqueous solutions, required practical activity 9.</p>
+  <p class="spec">“${SPEC.neg}”</p>
+  <p class="spec">“${SPEC.pos}”</p>
+  <p class="spec">“${SPEC.why}”</p>
+  <p><b>Required practical</b></p>
+  <p class="spec">“${SPEC.rp}”</p>
+  <p><b>Tests for gases</b> (Chemistry 4.8.2, Trilogy 5.8.2)</p>
+  <p class="spec">“${SPEC.h2}” “${SPEC.o2}” “${SPEC.cl2}”</p>
+  <p class="note">Quotes are from the AQA specifications. The wording is the same in both. Half equations are Higher tier only and are not covered here.</p>`;
+
+/* quiz */
+let answered = {};
+function renderQuiz(){
+  $('#quizBody').innerHTML = QUIZ.map((q,i)=>`
+    <div class="qcard" data-q="${i}"><p>${i+1}. ${q.q}</p>
+      ${q.o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}
+      <div class="fb"></div>
+      <button class="btn showme" data-stage="${q.stage}">Show me ▶</button>
+    </div>`).join('') + `<p class="note">Tap an answer to check it. “Show me” jumps to the part of the lab that answers the question.</p>`;
+  updateScore();
+}
+function updateScore(){ const n=Object.keys(answered).length, c=Object.values(answered).filter(Boolean).length; $('#score').textContent = n?`${c} / ${QUIZ.length}`:''; }
+$('#quizBody').addEventListener('click', e=>{
+  const o = e.target.closest('.opt'); const sm = e.target.closest('.showme');
+  if(sm){ closeAll(); goStage(+sm.dataset.stage); return; }
+  if(!o) return;
+  const card = o.closest('.qcard'); const qi=+card.dataset.q; const q=QUIZ[qi]; const k=+o.dataset.k;
+  card.querySelectorAll('.opt').forEach(b=>b.classList.remove('correct','incorrect'));
+  const right = k===q.a; o.classList.add(right?'correct':'incorrect');
+  if(answered[qi]===undefined) answered[qi]=right;
+  const fb = card.querySelector('.fb'); fb.classList.add('show');
+  fb.innerHTML = right ? `<b>Correct.</b> ${q.why}` : `<b>Not quite.</b> Try again, or tap “Show me”.`;
+  say(right ? 'Correct. ' + q.why : 'Not quite. Try again, or tap “Show me”.');
+  updateScore();
+  if(Object.keys(answered).length===QUIZ.length) window.simStats && simStats.once('quiz-complete');
+});
+renderQuiz();
+
+/* teacher notes */
+function teacherHTML(){ return ''; }
+if(TEACHER){
+  $('#badge').hidden = false; $('#bTeacher').hidden = false;
+  $('#teacherBody').innerHTML = teacherHTML();
+  $('#bTeacher').onclick = ()=>openPanel('#pTeacher');
+}
+
+/* hover / tap */
+const ray = new THREE.Raycaster(); const mouse = new THREE.Vector2();
+const tip = $('#tip'); let downAt = null;
+function visibleChain(o){ while(o){ if(!o.visible) return false; o = o.parent; } return true; }
+function pickAt(x,y){
+  const r = canvas.getBoundingClientRect(); mouse.set(((x-r.left)/r.width)*2-1, -((y-r.top)/r.height)*2+1);
+  ray.setFromCamera(mouse, camera);
+  const hits = ray.intersectObjects(pick.filter(visibleChain), false);
+  // prefer the electrodes and copper over the see-through glass and liquid in front of them
+  const order = ['cu','neg','pos','pack','wire','stand','tubeN','tubeP','sol','cell'];
+  let best = null; for(const h of hits){ const id = h.object.userData.part; if(!best || order.indexOf(id) < order.indexOf(best)) best = id; if(h.distance > (hits[0].distance + 1.5)) break; }
+  if(best==='cu' && !(coat.visible && copperMat.opacity > 0.3)) best = 'neg';
+  return best;
+}
+function showTip(id,x,y){
+  if(!id){ tip.style.display='none'; return; }
+  const p=PARTS[id]; tip.innerHTML = `<b>${p.name}</b>${p.job}`;
+  tip.style.display='block';
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(innerWidth-w-8, Math.max(8, x+14))+'px';
+  tip.style.top = Math.min(innerHeight-h-8, Math.max(8, y+14))+'px';
+}
+canvas.addEventListener('pointermove', e=>{ if(e.pointerType!=='mouse' || e.buttons) return; const id=pickAt(e.clientX,e.clientY); if(id!==hoverId){ hoverId=id; refreshLabels(); } showTip(id,e.clientX,e.clientY); canvas.style.cursor = id?'pointer':'grab'; });
+canvas.addEventListener('pointerleave', ()=>{ hoverId=null; refreshLabels(); showTip(null); });
+canvas.addEventListener('pointerdown', e=>{ downAt=[e.clientX,e.clientY]; });
+canvas.addEventListener('pointerup', e=>{
+  if(!downAt || Math.hypot(e.clientX-downAt[0], e.clientY-downAt[1])>6){ downAt=null; return; }
+  downAt=null; const id=pickAt(e.clientX,e.clientY); hoverId=id; refreshLabels(); showTip(id,e.clientX,e.clientY);
+  if(id && PARTS[id]) say(PARTS[id].name + '. ' + PARTS[id].job);
+  if(e.pointerType!=='mouse'){ clearTimeout(showTip._t); showTip._t=setTimeout(()=>{ showTip(null); hoverId=null; refreshLabels(); }, 4000); }
+});
+
+/* resize */
+function resize(){
+  const w=innerWidth, h=innerHeight; renderer.setSize(w,h,false); labelRenderer.setSize(w,h);
+  camera.aspect=w/h; camera.updateProjectionMatrix();
+  controls.maxDistance = 30*narrowFactor();
+  syncStageH();
+}
+addEventListener('resize', ()=>{ resize(); });
+
+/* ---------------------------------------------------------------- loop */
+function simStep(dt){
+  stepElectrolysis(dt);
+  updateTest(dt);
+  const S = SOLS[state.sol];
+  for(const k of ['neg','pos']){ const prod = S[k]; const rate = state.on && prod!=='copper' && !(state.test && state.test.side===k) ? gasRate(prod) : 0; updateBubbles(dt, k, rate); }
+  updateIons(dt);
+  if(state.test || (coat.visible && labelObjs.cu)) refreshLabels();
+}
+let last = performance.now();
+function frame(now){
+  const dt = Math.min(0.1, (now-last)/1000); last = now;
+  if(playing){ let rem = dt*speed; while(rem > 1e-6){ const d = Math.min(1/60, rem); simStep(d); rem -= d; } }
+  if(camAnim){ camAnim.k = Math.min(1, camAnim.k + dt/1.1); const e = camAnim.k<.5?4*camAnim.k**3:1-(-2*camAnim.k+2)**3/2;
+    camera.position.lerpVectors(camAnim.p0, camAnim.p1, e); controls.target.lerpVectors(camAnim.t0, camAnim.t1, e); if(camAnim.k>=1) camAnim=null; }
+  setHighlight(hlSet, now/1000);
+  controls.update();
+  renderer.render(scene, camera); labelRenderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+
+/* ---------------------------------------------------------------- boot */
+function boot(){
+  buildLabels();
+  resize();
+  setSpeed(+(qs.get('speed')||1));
+  const st = qs.has('stage') ? (+qs.get('stage')) : 0;
+  goStage(st, false); goCam(STAGES[st].cam, true);
+  // test hooks: ?on=1&t=12 runs the cell; ?test=pos&tool=litmus&tt=2.5 freezes a gas test
+  if(qs.has('ions')) setIons(true);
+  if(qs.has('on')) setPower(true);
+  if(qs.has('t')){ const T = +qs.get('t'); for(let k=0;k<T*60;k++) simStep(1/60); }
+  if(qs.has('test')){ state.tool = qs.get('tool')||'burn'; startTest(qs.get('test')); const T = +(qs.get('tt')||2.5); for(let k=0;k<T*60;k++) simStep(1/60); goCam('t'+qs.get('test'), true); }
+  if(qs.has('t') || qs.has('test')){ setPlaying(false); renderLab(STAGES[stageIdx]); }
+  if(qs.has('cam')){ goCam(qs.get('cam'), true); }
+  if(qs.has('labels')){ showAll=true; refreshLabels(); }
+  if(reduceMotion) setPlaying(false);
+  if(qs.has('panel')) openPanel('#'+qs.get('panel'));
+  if(qs.has('nohint')) $('#hint').style.display='none';
+  $('#loading').style.display='none';
+  requestAnimationFrame(frame);
+}
+window.__sim = {camera, controls, goCam, CAMS, state};
+try{ boot(); }catch(err){ console.error(err); $('#loading').textContent = 'Sorry – the virtual lab could not load on this device.'; }
+
+</script>
+<script>if('serviceWorker' in navigator) navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).catch(function(){});</script>
+</body>
+</html>

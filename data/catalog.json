@@ -426,6 +426,13 @@
    "name": "GCSE Biology (AQA)",
    "mode": "School",
    "collegeUrl": null
+  },
+  {
+   "id": "gcse-chemistry-aqa",
+   "areaId": "schools-gcse",
+   "name": "GCSE Chemistry (AQA)",
+   "mode": "School",
+   "collegeUrl": null
   }
  ],
  "sims": [
@@ -881,6 +888,43 @@
    "instructions": "Open the link and work through the 3D heart (30–40 minutes). Use headphones and keep the sound on.\n1. Guided tour: follow all 17 stages.\n2. Stages 1–8: describe the route of blood through the heart and lungs, naming the aorta, vena cava, pulmonary artery and pulmonary vein.\n3. Stage 9: explain why the left ventricle wall is thicker than the right.\n4. Stage 11: move the slider and explain why the darker area of heart muscle is a problem.\n5. Stages 13–16: for each treatment, write one advantage and one disadvantage.\n6. Test yourself: answer the 9 questions.\nHand in your notes and your quiz score.",
    "transcript": "sims/gcse-heart/transcript.html",
    "worksheet": "sims/gcse-heart/worksheet.html"
+  },
+  {
+   "id": "gcse-electrolysis",
+   "title": "Electrolysis of aqueous solutions (required practical)",
+   "summary": "A virtual version of the AQA required practical. Set up the cell with graphite electrodes, predict the products, then electrolyse copper chloride, sodium chloride, copper sulfate and sodium sulfate solutions. Collect the gases, test them with a burning splint, a glowing splint or damp litmus paper, watch the ions move, and work out the rules for each electrode. Finish with a printable results table and conclusion.",
+   "level": "GCSE (Key Stage 4)",
+   "spec": "AQA GCSE Chemistry (8462) 4.4.3.4, required practical 3, and Combined Science: Trilogy (8464) 5.4.3.4, required practical 9. Gas tests: 4.8.2 / 5.8.2",
+   "minutes": "30–45 min",
+   "tags": [
+    "Required practical",
+    "Electrolysis",
+    "Inert electrodes",
+    "Cathode and anode",
+    "Products at each electrode",
+    "Reactivity and hydrogen",
+    "Halide ions",
+    "Tests for gases",
+    "Hypothesis and conclusion"
+   ],
+   "areas": [
+    "schools-gcse"
+   ],
+   "courses": [
+    "gcse-combined-science-aqa",
+    "gcse-chemistry-aqa"
+   ],
+   "general": false,
+   "student": "sims/gcse-electrolysis/student.html",
+   "teacher": "sims/gcse-electrolysis/teacher.html",
+   "thumb": "sims/gcse-electrolysis/thumb.jpg",
+   "narration": "ElevenLabs (Alice, British)",
+   "updated": "2026-12-05",
+   "added": "2026-12-05",
+   "classroomTitle": "Electrolysis of aqueous solutions – virtual required practical (GCSE Chemistry)",
+   "instructions": "Open the link and work through the virtual lab (30–45 minutes). Use headphones and keep the sound on.\n1. Stage 1: write your hypothesis. Predict the product at each electrode for all four solutions.\n2. Stages 4–7: for each solution, choose your predictions, switch on, then test each electrode. Pick the right test for each gas.\n3. Stage 8: explain why sodium chloride solution gives hydrogen, not sodium, at the negative electrode.\n4. Stage 9: use the rules to predict the products for the two new solutions.\n5. Stage 10: complete the results table, check it, and write your conclusion. Print it or save it as a PDF.\n6. Test yourself: answer the 9 questions.\nHand in your printed results table and your quiz score.",
+   "transcript": "sims/gcse-electrolysis/transcript.html",
+   "worksheet": "sims/gcse-electrolysis/worksheet.html"
   }
  ],
  "courseInstructions": "Open the link to see the 3D simulations on this page. Work through each one, starting with the Guided tour (use headphones and press Sound on), then try Build it, Spot the faults and Test yourself. Note your quiz score for each simulation.",

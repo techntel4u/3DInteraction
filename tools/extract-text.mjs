@@ -109,5 +109,13 @@ s = fs.readFileSync('sims/gcse-heart/student.html','utf8');
     {title:'Compare treatments', items: grabArray(s,'TREAT').map(t=>({h:t.name+' ('+t.kind+')', t:'Advantages: '+t.plus.join(' ')+' Disadvantages: '+t.minus.join(' ')}))},
     {title:'Common mix-ups', items: grabArray(s,'MISCON').map(([w,r])=>({h:'Mix-up: '+w, t:'Right idea: '+r}))}],
     quiz: grabArray(s,'QUIZ').map(q=>({q:q.q, o:q.o})) }; }
+s = fs.readFileSync('sims/gcse-electrolysis/student.html','utf8');
+{ const a = s.indexOf('{', s.search(/const\s+PARTS\s*=/)), b = s.indexOf('\n};', a) + 2;
+  const P = new Function('return ' + s.slice(a, b))();
+  out['gcse-electrolysis'] = { sections:[{title:'Guided tour', items: grabArray(s,'STAGES').map(x=>({h:x.name, t:strip(x.text)}))},
+    {title:'The equipment', items: Object.values(P).map(p=>({h:p.name, t:strip(p.job)}))},
+    {title:'Use the rules', items: grabArray(s,'CHALLENGE').map(c=>({h:c.name, t:'Negative electrode: '+c.neg+'. Positive electrode: '+c.pos+'. '+c.why}))},
+    {title:'Common mix-ups', items: grabArray(s,'MISCON').map(([w,r])=>({h:'Mix-up: '+w, t:'Right idea: '+r}))}],
+    quiz: grabArray(s,'QUIZ').map(q=>({q:q.q, o:q.o})) }; }
 fs.writeFileSync('tools/sim-text.json', JSON.stringify(out,null,1));
 for(const [k,v] of Object.entries(out)) console.log(k, v.sections.map(x=>x.title+':'+x.items.length).join(', '), 'quiz:'+v.quiz.length);

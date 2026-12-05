@@ -2188,5 +2188,224 @@
     ]
    }
   ]
+ },
+ "gcse-electrolysis": {
+  "sections": [
+   {
+    "title": "Guided tour",
+    "items": [
+     {
+      "h": "Aim and hypothesis",
+      "t": "The aim is to investigate what happens when aqueous solutions are electrolysed using inert electrodes. You will electrolyse four salt solutions. Before each one, predict what forms at each electrode. That prediction is your hypothesis, and your results will test it."
+     },
+     {
+      "h": "Equipment and safety",
+      "t": "The electrolysis cell holds the salt solution. Two graphite rods are the electrodes. Graphite is inert, so it does not react. An upside-down test tube full of solution sits over each electrode to collect any gas. The power pack gives a low-voltage direct current. Wear eye protection. Chlorine is toxic, so keep the room well ventilated, do not breathe the gas in, and switch off as soon as you have tested it."
+     },
+     {
+      "h": "How the ions move",
+      "t": "In a solution the ions are free to move. When the power is on, positive ions move to the negative electrode, called the cathode. Negative ions move to the positive electrode, called the anode. Water also gives a small number of hydrogen ions and hydroxide ions. Switch the power on and watch the ions."
+     },
+     {
+      "h": "Test 1: copper chloride",
+      "t": "Copper chloride solution contains copper ions and chloride ions. Predict what will form at each electrode, then switch on. Look closely at the negative electrode, and test the gas that collects at the positive electrode."
+     },
+     {
+      "h": "Test 2: sodium chloride",
+      "t": "Sodium chloride solution contains sodium ions and chloride ions. Predict, switch on, then test the gas that collects at each electrode."
+     },
+     {
+      "h": "Test 3: copper sulfate",
+      "t": "Copper sulfate solution contains copper ions and sulfate ions. Predict, switch on, then look closely at the negative electrode and test the gas at the positive electrode."
+     },
+     {
+      "h": "Test 4: sodium sulfate",
+      "t": "Sodium sulfate solution contains sodium ions and sulfate ions. Predict, switch on, then test the gas at each electrode. Compare how much gas collects in each tube."
+     },
+     {
+      "h": "Where do hydrogen and oxygen come from?",
+      "t": "In the solution, water molecules break down, producing hydrogen ions and hydroxide ions. At the negative electrode, sodium is more reactive than hydrogen, so hydrogen is produced, not sodium. Copper is less reactive than hydrogen, so copper is produced. At the positive electrode, chloride ions give chlorine. Sulfate ions are not discharged, so oxygen is produced from the hydroxide ions instead."
+     },
+     {
+      "h": "The rules",
+      "t": "Here are the rules. At the negative electrode, hydrogen is produced if the metal is more reactive than hydrogen. If it is less reactive, the metal is produced. At the positive electrode, oxygen is produced unless the solution contains halide ions, when the halogen is produced. Use the rules to predict the products for two new solutions."
+     },
+     {
+      "h": "Results and conclusion",
+      "t": "Open your results table and choose the product at each electrode, then check it. Finish with a conclusion. Say whether your hypotheses were right, and use the rules to explain your results."
+     }
+    ]
+   },
+   {
+    "title": "The equipment",
+    "items": [
+     {
+      "h": "Negative electrode (cathode)",
+      "t": "A graphite rod joined to the negative terminal. Positive ions move towards it."
+     },
+     {
+      "h": "Positive electrode (anode)",
+      "t": "A graphite rod joined to the positive terminal. Negative ions move towards it."
+     },
+     {
+      "h": "Electrolyte",
+      "t": "The salt solution. Its ions are free to move, so it conducts electricity."
+     },
+     {
+      "h": "Electrolysis cell",
+      "t": "Holds the electrolyte. The graphite electrodes come up through the base."
+     },
+     {
+      "h": "Test tube (negative side)",
+      "t": "Starts full of solution, upside down over the electrode. Any gas made there collects at the top."
+     },
+     {
+      "h": "Test tube (positive side)",
+      "t": "Starts full of solution, upside down over the electrode. Any gas made there collects at the top."
+     },
+     {
+      "h": "Power pack",
+      "t": "Gives a low-voltage direct current (DC)."
+     },
+     {
+      "h": "Leads",
+      "t": "Join each electrode to a terminal of the power pack. Electrons flow in the leads; ions move in the solution."
+     },
+     {
+      "h": "Clamp stand",
+      "t": "Holds the test tubes in place."
+     },
+     {
+      "h": "Copper",
+      "t": "Pink-brown copper metal forming on the negative electrode."
+     }
+    ]
+   },
+   {
+    "title": "Use the rules",
+    "items": [
+     {
+      "h": "Potassium bromide solution",
+      "t": "Negative electrode: hydrogen. Positive electrode: bromine. Potassium is more reactive than hydrogen, so hydrogen forms at the negative electrode. Bromide is a halide ion, so bromine forms at the positive electrode."
+     },
+     {
+      "h": "Silver nitrate solution",
+      "t": "Negative electrode: silver. Positive electrode: oxygen. Silver is less reactive than hydrogen, so silver forms at the negative electrode. Nitrate is not a halide ion, so oxygen forms at the positive electrode."
+     }
+    ]
+   },
+   {
+    "title": "Common mix-ups",
+    "items": [
+     {
+      "h": "Mix-up: Sodium forms at the negative electrode when sodium chloride solution is electrolysed.",
+      "t": "Right idea: Sodium is more reactive than hydrogen, so hydrogen is produced at the negative electrode instead."
+     },
+     {
+      "h": "Mix-up: The positive electrode is the cathode.",
+      "t": "Right idea: The positive electrode is the anode. The negative electrode is the cathode."
+     },
+     {
+      "h": "Mix-up: Electrons flow through the solution.",
+      "t": "Right idea: Ions move through the solution. Electrons flow in the wires and electrodes."
+     },
+     {
+      "h": "Mix-up: Inert electrodes take part in the reaction.",
+      "t": "Right idea: Inert electrodes, such as graphite, do not react. They only carry the current into the solution."
+     },
+     {
+      "h": "Mix-up: The oxygen comes from the sulfate ions.",
+      "t": "Right idea: Sulfate ions are not discharged. The oxygen comes from hydroxide ions produced when water molecules break down."
+     },
+     {
+      "h": "Mix-up: Every gas is tested with a lighted splint.",
+      "t": "Right idea: Each gas has its own test: a burning splint for hydrogen, a glowing splint for oxygen and damp litmus paper for chlorine."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Why are graphite electrodes used in this practical?",
+    "o": [
+     "They react with the ions",
+     "They are inert, so they do not react",
+     "They make the gases colourless",
+     "They speed up the current"
+    ]
+   },
+   {
+    "q": "Which gas relights a glowing splint?",
+    "o": [
+     "Hydrogen",
+     "Chlorine",
+     "Oxygen",
+     "Carbon dioxide"
+    ]
+   },
+   {
+    "q": "What is the test for chlorine?",
+    "o": [
+     "A burning splint gives a squeaky pop",
+     "Damp litmus paper is bleached white",
+     "A glowing splint relights",
+     "Limewater turns milky"
+    ]
+   },
+   {
+    "q": "Copper chloride solution is electrolysed. What forms at the negative electrode?",
+    "o": [
+     "Hydrogen",
+     "Chlorine",
+     "Copper",
+     "Oxygen"
+    ]
+   },
+   {
+    "q": "Sodium chloride solution is electrolysed. What forms at the negative electrode?",
+    "o": [
+     "Sodium",
+     "Hydrogen",
+     "Chlorine",
+     "Oxygen"
+    ]
+   },
+   {
+    "q": "Copper sulfate solution is electrolysed. What forms at the positive electrode?",
+    "o": [
+     "Oxygen",
+     "Sulfur",
+     "Copper",
+     "Hydrogen"
+    ]
+   },
+   {
+    "q": "Potassium bromide solution is electrolysed. What forms at each electrode?",
+    "o": [
+     "Potassium and bromine",
+     "Hydrogen and oxygen",
+     "Hydrogen and bromine",
+     "Potassium and oxygen"
+    ]
+   },
+   {
+    "q": "Where do the hydrogen ions in the solution come from?",
+    "o": [
+     "The graphite electrodes",
+     "Water molecules breaking down",
+     "The power pack",
+     "The metal ions"
+    ]
+   },
+   {
+    "q": "Which way do the positive ions move when the power is on?",
+    "o": [
+     "To the positive electrode",
+     "To the negative electrode",
+     "Up into the test tubes",
+     "They do not move"
+    ]
+   }
+  ]
  }
 }
