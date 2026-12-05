@@ -3,13 +3,13 @@ export async function loadCatalog(){
   const r = await fetch('data/catalog.json?v=31', {cache:'no-cache'});
   return r.json();
 }
-/* ---------- Staff sign-in (Google, college staff accounts only) ----------
-   Students never sign in and only see "Open simulation". Staff sign in with their
-   @wolvcoll.ac.uk Google account to see the sharing tools and teacher versions.
+/* ---------- Staff sign-in (Google, staff accounts only) ----------
+   Students never sign in and only see "Open simulation". Staff sign in with an
+   @wolvcoll.ac.uk or @happy2host.education Google account to see the sharing tools and teacher versions.
    The Google sign-in script is only loaded when someone presses "Staff sign in". */
 const CLIENT_ID = '435550109047-sse2gb0less85l7t5clnq3i38aego42m.apps.googleusercontent.com';
 const STAFF_KEY = 'hub.staff', STAFF_DAYS = 30;
-const STAFF_RE = /@wolvcoll\.ac\.uk$/i, STUDENT_RE = /@students\.wolvcoll\.ac\.uk$/i;
+const STAFF_RE = /@(wolvcoll\.ac\.uk|happy2host\.education)$/i, STUDENT_RE = /@students\.wolvcoll\.ac\.uk$/i;
 export function staff(){
   try { const s = JSON.parse(localStorage.getItem(STAFF_KEY)); if (s && s.exp > Date.now() && STAFF_RE.test(s.email)) return s; } catch(e){}
   return null;
@@ -43,14 +43,14 @@ async function openSignIn(){
   let d = document.getElementById('staffDlg');
   if (!d){ d = document.createElement('dialog'); d.id = 'staffDlg'; document.body.appendChild(d); }
   d.innerHTML = `<h3 style="margin:0 0 6px">Staff sign in</h3>
-    <p class="note" style="margin:0 0 12px">Sign in with your college staff Google account (…@wolvcoll.ac.uk) to see the sharing tools and teacher versions.</p>
+    <p class="note" style="margin:0 0 12px">Sign in with your staff Google account (…@wolvcoll.ac.uk or …@happy2host.education) to see the sharing tools and teacher versions.</p>
     <div id="gbtn" style="min-height:44px">Loading…</div><p id="staffMsg" class="note" role="status" style="margin:10px 0 0"></p>
     <button class="btn" id="staffClose" style="margin-top:12px">Close</button>`;
   d.querySelector('#staffClose').onclick = () => d.close();
   d.showModal();
   const msg = d.querySelector('#staffMsg'), gb = d.querySelector('#gbtn');
   try { await loadGsi(); } catch(e){ gb.textContent = ''; msg.textContent = 'Google sign-in could not load. Check your connection and try again.'; return; }
-  window.google.accounts.id.initialize({ client_id: CLIENT_ID, hd: 'wolvcoll.ac.uk', ux_mode: 'popup', callback: r => {
+  window.google.accounts.id.initialize({ client_id: CLIENT_ID, ux_mode: 'popup', callback: r => {
     let p; try { p = decodeJwt(r.credential); } catch(e){ msg.textContent = 'Sign-in failed. Please try again.'; return; }
     const email = String(p.email || '');
     if (p.email_verified && STAFF_RE.test(email)) {
@@ -59,7 +59,7 @@ async function openSignIn(){
     } else if (STUDENT_RE.test(email)) {
       msg.textContent = 'This is a student account. The sharing tools are for staff only – you can still open every simulation.';
     } else {
-      msg.textContent = 'Please sign in with your college staff account (…@wolvcoll.ac.uk).';
+      msg.textContent = 'Please sign in with a staff account (…@wolvcoll.ac.uk or …@happy2host.education).';
     }
   }});
   gb.textContent = '';

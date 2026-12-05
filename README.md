@@ -37,7 +37,7 @@ Note: the teacher version contains model answers and the quiz answer key, and is
 ## Staff sign-in
 
 Students see a clean view: courses, simulations and "Open simulation" only.
-Staff press **Staff sign in** and use their `@wolvcoll.ac.uk` Google account to switch on teacher mode
+Staff press **Staff sign in** and use a `@wolvcoll.ac.uk` or `@happy2host.education` Google account to switch on teacher mode
 (Copy link, Share to Google Classroom, QR code and teacher versions). Teacher mode is remembered for 30 days in that browser.
 `@students.wolvcoll.ac.uk` accounts stay in student view.
 
